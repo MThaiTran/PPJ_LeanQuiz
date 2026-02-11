@@ -1,0 +1,13 @@
+# IDEs
+.idea/
+.vscode/
+
+# Backend
+src_code/backend/target/
+src_code/backend/.mvn/
+src_code/backend/help.md
+
+# Frontend
+src_code/frontend/node_modules/
+src_code/frontend/dist/
+src_code/frontend/.env.local
