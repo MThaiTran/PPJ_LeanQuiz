@@ -1,10 +1,15 @@
 package com.leanquiz.modules.economy.Item;
 
 import java.util.List;
+import java.util.UUID;
+
+import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;
+import com.leanquiz.modules.economy.Item.dtos.CreateItemRequest;
+import com.leanquiz.modules.economy.Item.dtos.UpdateItemRequest;
 
 import lombok.AllArgsConstructor;
 
@@ -16,8 +21,9 @@ public class ItemController {
     private final ItemService itemService;
 
     @PostMapping()
-    public ApiResponse<Item> createItem() {
+    public ApiResponse<Item> createItem(@RequestBody @Valid CreateItemRequest createItemRequest) {
         ApiResponse<Item> response = new ApiResponse<>();
+        itemService.createItem(createItemRequest);
         return response;
     }
 
@@ -29,9 +35,24 @@ public class ItemController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<Item> getItem(@PathVariable String id) {
+    public ApiResponse<Item> getItem(@PathVariable UUID id) {
         ApiResponse<Item> response = new ApiResponse<>();
         response.setData(itemService.getItem(id));
+        return response;
+    }
+
+    @PatchMapping("/{id}")
+    public ApiResponse<Item> updateItem(
+            @PathVariable UUID id, @RequestBody @Valid UpdateItemRequest updateItemRequest) {
+        ApiResponse<Item> response = new ApiResponse<>();
+        response.setData(itemService.updateItem(id, updateItemRequest));
+        return response;
+    }
+
+    @DeleteMapping("/{id}")
+    public ApiResponse<Void> deleteItem(@PathVariable UUID id) {
+        ApiResponse<Void> response = new ApiResponse<>();
+        itemService.deleteItem(id);
         return response;
     }
 }
