@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;
 import com.leanquiz.modules.economy.Item.dtos.CreateItemRequest;
+import com.leanquiz.modules.economy.Item.dtos.ItemResponse;
 import com.leanquiz.modules.economy.Item.dtos.UpdateItemRequest;
 
 import lombok.AllArgsConstructor;
@@ -21,30 +22,30 @@ public class ItemController {
     private final ItemService itemService;
 
     @PostMapping()
-    public ApiResponse<Item> createItem(@RequestBody @Valid CreateItemRequest createItemRequest) {
-        ApiResponse<Item> response = new ApiResponse<>();
+    public ApiResponse<ItemResponse> createItem(@RequestBody @Valid CreateItemRequest createItemRequest) {
+        ApiResponse<ItemResponse> response = new ApiResponse<>();
         itemService.createItem(createItemRequest);
         return response;
     }
 
     @GetMapping()
-    public ApiResponse<List<Item>> getItems() {
-        ApiResponse<List<Item>> response = new ApiResponse<>();
+    public ApiResponse<List<ItemResponse>> getItems() {
+        ApiResponse<List<ItemResponse>> response = new ApiResponse<>();
         response.setData(itemService.getItems());
         return response;
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<Item> getItem(@PathVariable UUID id) {
-        ApiResponse<Item> response = new ApiResponse<>();
+    public ApiResponse<ItemResponse> getItem(@PathVariable UUID id) {
+        ApiResponse<ItemResponse> response = new ApiResponse<>();
         response.setData(itemService.getItem(id));
         return response;
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<Item> updateItem(
+    public ApiResponse<ItemResponse> updateItem(
             @PathVariable UUID id, @RequestBody @Valid UpdateItemRequest updateItemRequest) {
-        ApiResponse<Item> response = new ApiResponse<>();
+        ApiResponse<ItemResponse> response = new ApiResponse<>();
         response.setData(itemService.updateItem(id, updateItemRequest));
         return response;
     }

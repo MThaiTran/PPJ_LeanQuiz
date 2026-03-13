@@ -5,7 +5,10 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
+import com.leanquiz.common.exception.AppException;
+import com.leanquiz.common.exception.ErrorCode;
 import com.leanquiz.modules.economy.Item.dtos.CreateItemRequest;
+import com.leanquiz.modules.economy.Item.dtos.ItemResponse;
 import com.leanquiz.modules.economy.Item.dtos.UpdateItemRequest;
 
 import lombok.AllArgsConstructor;
@@ -15,63 +18,34 @@ import lombok.AllArgsConstructor;
 public class ItemService {
 
     private final ItemRepository itemRepository;
-    //    private final ItemMapper itemMapper;
+    private final ItemMapper itemMapper;
 
-    public Item createItem(CreateItemRequest createItemRequest) {
-        return itemRepository.save(this.toItem(createItemRequest));
+    public ItemResponse createItem(CreateItemRequest createItemRequest) {
+        Item item = itemMapper.toItem(createItemRequest);
+
+        item = itemRepository.save(item);
+        return itemMapper.toItemResponse(item);
     }
 
-    public Item getItem(UUID id) {
-        Item tempItem = itemRepository.findById(id).orElseThrow(() -> new RuntimeException("Item not found"));
-        return tempItem;
+    public ItemResponse getItem(UUID id) {
+        Item item = itemRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.ITEM_NOT_FOUND));
+        return itemMapper.toItemResponse(item);
     }
 
-    public List<Item> getItems() {
-        return itemRepository.findAll();
+    public List<ItemResponse> getItems() {
+        return itemRepository.findAll().stream().map(itemMapper::toItemResponse).toList();
     }
 
-    public Item updateItem(UUID id, UpdateItemRequest updateItemRequest) {
-        Item currentItem = itemRepository.findById(id).orElseThrow(() -> new RuntimeException("Item not found"));
-        return itemRepository.save(this.updateItemFromRequest(currentItem, updateItemRequest));
+    public ItemResponse updateItem(UUID id, UpdateItemRequest updateItemRequest) {
+        Item item = itemRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.ITEM_NOT_FOUND));
+
+        itemMapper.updateItemFromDto(updateItemRequest, item);
+
+        item = itemRepository.save(item);
+        return itemMapper.toItemResponse(item);
     }
 
     public void deleteItem(UUID id) {
         itemRepository.deleteById(id);
-    }
-
-    public Item toItem(CreateItemRequest request) {
-        return Item.builder()
-                .name(request.getName())
-                .description(request.getDescription())
-                .price(request.getPrice())
-                .imageUrl(request.getImageUrl())
-                .tier(request.getTier())
-                .itemTypeId(request.getItemTypeId())
-                .build();
-    }
-
-    public Item updateItemFromRequest(Item currentItem, UpdateItemRequest request) {
-
-        if (request.getName() != null) {
-            currentItem.setName(request.getName());
-        }
-
-        if (request.getDescription() != null) {
-            currentItem.setDescription(request.getDescription());
-        }
-
-        if (request.getImageUrl() != null) {
-            currentItem.setImageUrl(request.getImageUrl());
-        }
-
-        if (request.getItemTypeId() != null) {
-            currentItem.setItemTypeId(request.getItemTypeId());
-        }
-
-        currentItem.setPrice(request.getPrice());
-
-        currentItem.setTier(request.getTier());
-
-        return currentItem;
     }
 }
