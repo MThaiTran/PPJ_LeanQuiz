@@ -1,8 +1,7 @@
 package com.leanquiz.modules.economy.Item.dtos;
 
+import java.sql.Timestamp;
 import java.util.UUID;
-
-import com.leanquiz.common.base.BaseEntity;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,7 +12,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ItemResponse extends BaseEntity { // Inherit common fields like id, createdAt, updatedAt from BaseEntity
+public class ItemResponse {
+    private UUID id;
+    private Timestamp createdAt;
+    private Timestamp updatedAt;
     private String name;
     private String description;
     private int price;

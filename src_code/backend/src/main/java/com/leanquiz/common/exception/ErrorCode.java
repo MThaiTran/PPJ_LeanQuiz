@@ -16,7 +16,11 @@ public enum ErrorCode {
     ITEM_PRICE_REQUIRED(3003, "Item price is required"),
     ITEM_IMAGE_URL_INVALID(3004, "Item image URL is invalid"),
     ITEM_TIER_INVALID(3005, "Item tier is invalid"),
-    ITEM_NOT_FOUND(3007, "Item not found");
+    ITEM_NOT_FOUND(3007, "Item not found"),
+    ITEM_TYPE_NOT_FOUND(3008, "Item type not found"),
+    CHEST_NOT_FOUND(3009, "Chest not found"),
+    CHEST_ITEM_NOT_FOUND(3010, "Chest item not found"),
+    USER_ITEM_NOT_FOUND(3011, "User item not found");
 
     private int code;
     private String message;
