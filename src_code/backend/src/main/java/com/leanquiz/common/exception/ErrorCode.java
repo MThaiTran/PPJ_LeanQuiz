@@ -17,10 +17,29 @@ public enum ErrorCode {
     ITEM_IMAGE_URL_INVALID(3004, "Item image URL is invalid"),
     ITEM_TIER_INVALID(3005, "Item tier is invalid"),
     ITEM_NOT_FOUND(3007, "Item not found"),
-    ITEM_TYPE_NOT_FOUND(3008, "Item type not found"),
-    CHEST_NOT_FOUND(3009, "Chest not found"),
-    CHEST_ITEM_NOT_FOUND(3010, "Chest item not found"),
-    USER_ITEM_NOT_FOUND(3011, "User item not found");
+
+    CHEST_NAME_INVALID(4000, "Chest name is invalid"),
+    CHEST_NAME_REQUIRED(4001, "Chest name is required"),
+    CHEST_PRICE_INVALID(4002, "Chest price is invalid"),
+    CHEST_PRICE_REQUIRED(4003, "Chest price is required"),
+    CHEST_NOT_FOUND(4007, "Chest not found"),
+
+    CHEST_ITEM_CHEST_ID_REQUIRED(5000, "Chest ID is required"),
+    CHEST_ITEM_ITEM_ID_REQUIRED(5001, "Item ID is required"),
+    CHEST_ITEM_DROP_RATE_REQUIRED(5002, "Chest item drop rate is required"),
+    CHEST_ITEM_MIN_DROP_QTY_INVALID(5003, "Chest item minimum drop quantity is invalid"),
+    CHEST_ITEM_MAX_DROP_QTY_INVALID(5004, "Chest item maximum drop quantity is invalid"),
+    CHEST_ITEM_NOT_FOUND(5007, "Chest item not found"),
+
+    ITEM_TYPE_NAME_INVALID(6000, "Item type name is invalid"),
+    ITEM_TYPE_NAME_REQUIRED(6001, "Item type name is required"),
+    ITEM_TYPE_NOT_FOUND(6007, "Item type not found"),
+
+    USER_ITEM_ITEM_ID_REQUIRED(7001, "Item ID is required"),
+    USER_ITEM_USER_ID_REQUIRED(7002, "User ID is required"),
+    USER_ITEM_QUANTITY_INVALID(7003, "User item quantity is invalid"),
+    USER_ITEM_QUANTITY_REQUIRED(7004, "User item quantity is required"),
+    USER_ITEM_NOT_FOUND(7007, "User item not found");
 
     private int code;
     private String message;
