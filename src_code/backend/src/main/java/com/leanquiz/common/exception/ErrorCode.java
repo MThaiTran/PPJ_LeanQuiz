@@ -23,6 +23,8 @@ public enum ErrorCode {
     CHEST_PRICE_INVALID(4002, "Chest price is invalid"),
     CHEST_PRICE_REQUIRED(4003, "Chest price is required"),
     CHEST_NOT_FOUND(4007, "Chest not found"),
+    CHEST_TOTAL_DROP_QTY_REQUIRED(4004, "Chest total drop quantity is required"),
+    CHEST_TOTAL_DROP_QTY_INVALID(4005, "Chest total drop quantity is invalid"),
 
     CHEST_ITEM_CHEST_ID_REQUIRED(5000, "Chest ID is required"),
     CHEST_ITEM_ITEM_ID_REQUIRED(5001, "Item ID is required"),
@@ -30,6 +32,7 @@ public enum ErrorCode {
     CHEST_ITEM_MIN_DROP_QTY_INVALID(5003, "Chest item minimum drop quantity is invalid"),
     CHEST_ITEM_MAX_DROP_QTY_INVALID(5004, "Chest item maximum drop quantity is invalid"),
     CHEST_ITEM_NOT_FOUND(5007, "Chest item not found"),
+    CHEST_ITEM_DROP_RATE_INVALID(5008, "Chest item drop rate is invalid"),
 
     ITEM_TYPE_NAME_INVALID(6000, "Item type name is invalid"),
     ITEM_TYPE_NAME_REQUIRED(6001, "Item type name is required"),

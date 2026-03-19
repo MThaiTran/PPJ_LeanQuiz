@@ -19,5 +19,6 @@ public class ChestResponse {
     private String name;
     private String description;
     private int price;
+    private int totalDropQuantity;
     private String status;
 }

@@ -1,9 +1,6 @@
 package com.leanquiz.modules.economy.chest.dtos;
 
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,6 +18,10 @@ public class CreateChestRequest {
     private String name;
 
     private String description;
+
+    @NotNull(message = "CHEST_TOTAL_DROP_QTY_REQUIRED")
+    @Min(value = 1, message = "CHEST_TOTAL_DROP_QTY_INVALID")
+    private Integer totalDropQuantity;
 
     @NotNull(message = "CHEST_PRICE_REQUIRED")
     @Min(value = 0, message = "CHEST_PRICE_INVALID")

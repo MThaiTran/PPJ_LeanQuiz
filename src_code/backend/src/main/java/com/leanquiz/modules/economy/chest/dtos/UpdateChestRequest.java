@@ -19,6 +19,9 @@ public class UpdateChestRequest {
 
     private String description;
 
+    @Min(value = 1, message = "CHEST_TOTAL_DROP_QTY_INVALID")
+    private Integer totalDropQuantity;
+
     @Min(value = 0, message = "CHEST_PRICE_INVALID")
     private Integer price;
 }

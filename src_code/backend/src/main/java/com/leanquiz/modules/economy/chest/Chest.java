@@ -28,6 +28,9 @@ public class Chest extends AuditableEntity {
     @Column(name = "price", nullable = false)
     private int price;
 
+    @Column(name = "total_drop_quantity")
+    private Integer totalDropQuantity;
+
     @Column(name = "status", nullable = false)
     private String status;
 
