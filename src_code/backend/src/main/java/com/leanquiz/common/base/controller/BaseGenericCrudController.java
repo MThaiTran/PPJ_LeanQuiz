@@ -14,7 +14,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public abstract class BaseGenericCrudController<T, ID, ResponseDto, CreateRequestDto, UpdateRequestDto> {
 
-    private final BaseGenericCrudService<T, ID, ResponseDto, CreateRequestDto, UpdateRequestDto> service;
+    protected final BaseGenericCrudService<T, ID, ResponseDto, CreateRequestDto, UpdateRequestDto> service;
 
     @PostMapping()
     public ApiResponse<ResponseDto> createOne(@RequestBody @Valid CreateRequestDto createRequestDto) {
