@@ -2,21 +2,34 @@ package com.leanquiz.modules.economy.useritem;
 
 import java.util.UUID;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import com.leanquiz.common.base.controller.BaseGenericCrudController;
-import com.leanquiz.modules.economy.useritem.dtos.CreateUserItemRequest;
-import com.leanquiz.modules.economy.useritem.dtos.UpdateUserItemRequest;
+import com.leanquiz.common.api.ApiResponse;
+import com.leanquiz.modules.economy.useritem.dtos.UseItemRequest;
 import com.leanquiz.modules.economy.useritem.dtos.UserItemResponse;
 
-@RestController
-@RequestMapping(path = "/user-items")
-public class UserItemController
-        extends BaseGenericCrudController<
-                UserItem, UUID, UserItemResponse, CreateUserItemRequest, UpdateUserItemRequest> {
+import lombok.AllArgsConstructor;
 
-    public UserItemController(UserItemService service) {
-        super(service);
+@RestController
+@RequestMapping(path = "/users/{userId}/items")
+@AllArgsConstructor
+public class UserItemController {
+    private final UserItemService userItemService;
+
+    @GetMapping()
+    public ApiResponse<UserItemResponse> getUserItems(@PathVariable UUID userId) {
+        ApiResponse response = new ApiResponse<>();
+        response.setData(userItemService.getAllByUserId(userId));
+
+        return response;
+    }
+
+    @PostMapping()
+    public ApiResponse<UserItemResponse> userOneItem(
+            @PathVariable UUID userId, @RequestBody UseItemRequest useItemRequest) {
+        ApiResponse response = new ApiResponse<>();
+        response.setData(userItemService.updateUserItemQuantity(userId, useItemRequest));
+
+        return response;
     }
 }

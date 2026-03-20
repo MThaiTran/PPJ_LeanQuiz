@@ -42,7 +42,9 @@ public enum ErrorCode {
     USER_ITEM_USER_ID_REQUIRED(7002, "User ID is required"),
     USER_ITEM_QUANTITY_INVALID(7003, "User item quantity is invalid"),
     USER_ITEM_QUANTITY_REQUIRED(7004, "User item quantity is required"),
-    USER_ITEM_NOT_FOUND(7007, "User item not found");
+    USER_ITEM_NOT_FOUND(7007, "User item not found"),
+
+    USER_NOT_FOUND(8007, "User not found");
 
     private int code;
     private String message;
