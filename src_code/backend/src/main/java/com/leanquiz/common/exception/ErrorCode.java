@@ -32,6 +32,8 @@ public enum ErrorCode {
     CHEST_ITEM_DROP_RATE_REQUIRED(5002, "Chest item drop rate is required"),
     CHEST_ITEM_MIN_DROP_QTY_INVALID(5003, "Chest item minimum drop quantity is invalid"),
     CHEST_ITEM_MAX_DROP_QTY_INVALID(5004, "Chest item maximum drop quantity is invalid"),
+    CHEST_ITEM_MIN_DROP_QTY_REQUIRED(5005, "Chest item minimum drop quantity is required"),
+    CHEST_ITEM_MAX_DROP_QTY_REQUIRED(5006, "Chest item maximum drop quantity is required"),
     CHEST_ITEM_NOT_FOUND(5007, "Chest item not found"),
     CHEST_ITEM_DROP_RATE_INVALID(5008, "Chest item drop rate is invalid"),
 
@@ -47,7 +49,8 @@ public enum ErrorCode {
 
     USER_NOT_FOUND(8007, "User not found"),
     USER_ID_REQUIRED(8001, "User ID is required"),
-    ITEM_ID_REQUIRED(8002, "Item ID is required"),;
+    ITEM_ID_REQUIRED(8002, "Item ID is required"),
+    CHEST_ID_REQUIRED(8003, "Chest ID is required"),;
 
     private int code;
     private String message;

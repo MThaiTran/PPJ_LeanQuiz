@@ -26,5 +26,6 @@ public class CreateUserItemRequest {
     @Min(value = 0, message = "USER_ITEM_QUANTITY_INVALID")
     private Integer quantity;
 
+    @Builder.Default
     private Boolean isEquipped = false;
 }

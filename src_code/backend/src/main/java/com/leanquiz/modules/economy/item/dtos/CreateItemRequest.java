@@ -33,6 +33,7 @@ public class CreateItemRequest {
     @URL(message = "ITEM_IMAGE_URL_INVALID")
     private String imageUrl;
 
+    @Builder.Default
     @Min(value = 1, message = "ITEM_TIER_INVALID")
     private Integer tier = 1;
 

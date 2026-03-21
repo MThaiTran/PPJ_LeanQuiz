@@ -34,7 +34,16 @@ public class UserItemService
 
     public UserItemResponse addOneItemToUser(UUID userId, CreateUserItemRequest createUserItemRequest) {
         createUserItemRequest.setUserId(userId);
-        UserItem userItem = mapper.toEntity(createUserItemRequest);
+
+        UserItem userItem = userItemRepository.findByUserIdAndItemId(createUserItemRequest.getUserId(), createUserItemRequest.getItemId());
+
+        if (userItem != null) {
+            userItem.setQuantity(userItem.getQuantity() + createUserItemRequest.getQuantity());
+        } else {
+            userItem = mapper.toEntity(createUserItemRequest);
+        }
+
+        userItem = userItemRepository.save(userItem);
         userItemRepository.save(userItem);
 
         return mapper.toResponseDto(userItem);
