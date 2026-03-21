@@ -9,7 +9,7 @@ import com.leanquiz.modules.economy.chest.dtos.ChestResponse;
 import com.leanquiz.modules.economy.chestitem.ChestItemService;
 import com.leanquiz.modules.economy.chestitem.dtos.ChestItemResponse;
 import com.leanquiz.modules.economy.economymanager.dtos.OpenChestRequest;
-import com.leanquiz.modules.economy.economymanager.dtos.OpennedChestResultResponse;
+import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultResponse;
 import com.leanquiz.modules.economy.item.ItemService;
 import com.leanquiz.modules.economy.itemtype.ItemTypeService;
 import com.leanquiz.modules.economy.useritem.UserItemService;
@@ -27,19 +27,19 @@ public class EconomyManagerService {
     private final ItemTypeService itemTypeService;
     private final UserItemService userItemService;
 
-    public OpennedChestResultResponse openOneChest(OpenChestRequest openChestRequest) {
+    public OpenedChestResultResponse openOneChest(OpenChestRequest openChestRequest) {
         UUID chestId = openChestRequest.getChestId();
         UUID userId = openChestRequest.getUserId();
 
         List<ChestItemResponse> possibleDrops = chestItemService.getAllChestItemsByChestId(chestId);
-        OpennedChestResultResponse loot = generateDrop(chestService.getOne(chestId), possibleDrops);
+        OpenedChestResultResponse lootResult = generateDrop(chestService.getOne(chestId), possibleDrops);
 
-        userItemService.addMultipleItemsToUser(userId, mapOpenedChestResultToUserItem(loot, userId));
+        userItemService.addMultipleItemsToUser(userId, lootResult);
 
-        return loot;
+        return lootResult;
     }
 
-    private OpennedChestResultResponse generateDrop(ChestResponse chestResponse, List<ChestItemResponse> chestItems) {
+    private OpenedChestResultResponse generateDrop(ChestResponse chestResponse, List<ChestItemResponse> chestItems) {
         Map<UUID, Integer> droppedItems = new HashMap<>();
         int totalDropQuantity = chestResponse.getTotalDropQuantity();
         int possibleDropQuantity = totalDropQuantity;
@@ -50,10 +50,6 @@ public class EconomyManagerService {
                 * (Math.random() * (MAX_THRESHOLD_FOR_GEM_DROP - MIN_THRESHOLD_FOR_GEM_DROP)
                         + MIN_THRESHOLD_FOR_GEM_DROP));
 
-        System.out.println(chestResponse.getPrice());
-        System.out.println(totalDropQuantity);
-        System.out.println(totalDropQuantity);
-
         while (possibleDropQuantity > 0) {
             ChestItemResponse rolledItem = rollForItem(chestItems);
 
@@ -62,9 +58,15 @@ public class EconomyManagerService {
                 droppedGems += gemPerDrop;
                 possibleDropQuantity -= 1;
             } else {
+                int minDropQuantity = rolledItem.getMinDropQuantity();
+                int maxDropQuantity = rolledItem.getMaxDropQuantity();
+                if (maxDropQuantity < minDropQuantity) {
+                    int tmp = minDropQuantity;
+                    minDropQuantity = maxDropQuantity;
+                    maxDropQuantity = tmp;
+                }
                 int dropQuantity =
-                        (int) (Math.random() * (rolledItem.getMaxDropQuantity() - rolledItem.getMinDropQuantity())
-                                + rolledItem.getMinDropQuantity());
+                        (int) (Math.random() * (maxDropQuantity - minDropQuantity + 1)) + minDropQuantity;
 
                 if (possibleDropQuantity < dropQuantity) {
                     dropQuantity = possibleDropQuantity;
@@ -78,7 +80,7 @@ public class EconomyManagerService {
             }
         }
 
-        return new OpennedChestResultResponse(droppedItems, droppedGems);
+        return new OpenedChestResultResponse(droppedItems, droppedGems);
     }
 
     private ChestItemResponse rollForItem(List<ChestItemResponse> chestItems) {
@@ -97,24 +99,4 @@ public class EconomyManagerService {
         return chestItems.get(index);
     }
 
-    private List<CreateUserItemRequest> mapOpenedChestResultToUserItem(
-            OpennedChestResultResponse openedChestResult, UUID userId) {
-        List<CreateUserItemRequest> userItemsToAdd = new ArrayList<>();
-        Map<UUID, Integer> droppedItems = openedChestResult.getDroppedItems();
-
-        for (Map.Entry<UUID, Integer> entry : droppedItems.entrySet()) {
-            UUID itemId = entry.getKey();
-            int quantity = entry.getValue();
-
-            userItemsToAdd.add(new CreateUserItemRequest()
-                    .builder()
-                    .itemId(itemId)
-                    .userId(userId)
-                    .quantity(quantity)
-                    .isEquipped(false)
-                    .build());
-        }
-
-        return userItemsToAdd;
-    }
 }

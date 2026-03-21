@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class OpennedChestResultResponse {
+public class OpenedChestResultResponse {
 
     private Map<UUID, Integer> droppedItems;
     private int droppedGems;

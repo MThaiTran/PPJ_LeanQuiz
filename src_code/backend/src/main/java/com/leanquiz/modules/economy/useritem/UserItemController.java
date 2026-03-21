@@ -1,7 +1,9 @@
 package com.leanquiz.modules.economy.useritem;
 
+import java.util.List;
 import java.util.UUID;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;
@@ -17,7 +19,7 @@ public class UserItemController {
     private final UserItemService userItemService;
 
     @GetMapping()
-    public ApiResponse<UserItemResponse> getUserItems(@PathVariable UUID userId) {
+    public ApiResponse<List<UserItemResponse>> getUserItems(@PathVariable UUID userId) {
         ApiResponse response = new ApiResponse<>();
         response.setData(userItemService.getAllByUserId(userId));
 
@@ -25,10 +27,17 @@ public class UserItemController {
     }
 
     @PostMapping()
-    public ApiResponse<UserItemResponse> userOneItem(
-            @PathVariable UUID userId, @RequestBody UseItemRequest useItemRequest) {
+    public ApiResponse<UserItemResponse> useOneItem(
+            @PathVariable UUID userId, @RequestBody @Valid UseItemRequest useItemRequest) {
         ApiResponse response = new ApiResponse<>();
-        response.setData(userItemService.updateUserItemQuantity(userId, useItemRequest));
+
+        UserItemResponse data = userItemService.updateUserItemQuantity(userId, useItemRequest);
+        if(data == null) {
+            response.setCode(400);
+            response.setMessage("Failed to use item. Please check if the user has enough quantity of the item.");
+        } else {
+            response.setData(data);
+        }
 
         return response;
     }

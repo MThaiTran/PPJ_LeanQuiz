@@ -1,5 +1,6 @@
 package com.leanquiz.common.exception;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -20,7 +21,7 @@ public class GlobalExceptionHandler {
                 new ErrorEntity(exception.getMessage(), exception.getClass().getName(), exception.getStackTrace());
         response.setData(errorEntity);
 
-        return ResponseEntity.badRequest().body(response);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
 
     @ExceptionHandler(value = AppException.class)
@@ -39,6 +40,12 @@ public class GlobalExceptionHandler {
         ErrorCode errorCode = null;
 
         ApiResponse response = new ApiResponse<>();
+
+        if(enumKey == null) {
+            response.setCode(ErrorCode.VALIDATION_ERROR_CODE_KEY_NOT_FOUND.getCode());
+            response.setMessage(ErrorCode.VALIDATION_ERROR_CODE_KEY_NOT_FOUND.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
 
         try {
             errorCode = ErrorCode.valueOf(enumKey);

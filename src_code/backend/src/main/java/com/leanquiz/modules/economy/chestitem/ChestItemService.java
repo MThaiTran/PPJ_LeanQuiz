@@ -35,19 +35,14 @@ public class ChestItemService
     }
 
     public ChestItemResponse addOneItemToChest(UUID chestId, CreateChestItemRequest createChestItemRequest) {
-        createChestItemRequest.setChestId(chestId);
         ChestItem chestItem = mapper.toEntity(createChestItemRequest);
+        chestItem.setChestId(chestId);
 
         chestItemRepository.save(chestItem);
         return mapper.toResponseDto(chestItem);
     }
 
-    public List<ChestItemResponse> addMultipleItemsToChest(UUID chestId, List<UUID> itemIds) {
-        return List.of();
-    }
-
-    public ChestItemResponse updateOneChestItem(
-            UUID chestId, UUID chestItemId, UpdateChestItemRequest updateChestItemRequest) {
+    public ChestItemResponse updateOneChestItem(UUID chestItemId, UpdateChestItemRequest updateChestItemRequest) {
         ChestItem chestItem = chestItemRepository
                 .findById(chestItemId)
                 .orElseThrow(() -> new AppException(ErrorCode.CHEST_ITEM_NOT_FOUND));
@@ -58,7 +53,13 @@ public class ChestItemService
         return mapper.toResponseDto(chestItem);
     }
 
-    public void deleteOneItemFromChest(UUID chestItemId) {
+    public void deleteOneItemFromChest(UUID chestId, UUID chestItemId) {
+        ChestItemResponse chestItemResponse = this.getOne(chestItemId);
+
+        if(!chestItemResponse.getChestId().equals(chestId)) {
+            throw new AppException(ErrorCode.CHEST_ITEM_NOT_FOUND);
+        }
+
         chestItemRepository.deleteById(chestItemId);
     }
 }

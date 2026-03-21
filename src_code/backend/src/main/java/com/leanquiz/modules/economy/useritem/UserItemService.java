@@ -1,8 +1,11 @@
 package com.leanquiz.modules.economy.useritem;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
+import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultResponse;
 import org.springframework.stereotype.Service;
 
 import com.leanquiz.common.base.service.BaseGenericCrudService;
@@ -38,25 +41,34 @@ public class UserItemService
     }
 
     public List<UserItemResponse> addMultipleItemsToUser(
-            UUID userId, List<CreateUserItemRequest> createUserItemRequests) {
-        //        createUserItemRequests.forEach(request -> request.setUserId(userId)); // Already set userId in the
-        // mapper - EconomyManagerService File
+            UUID userId, OpenedChestResultResponse openedChestResultResponse) {
+        // Looks like n+1 query
+
+        Map<UUID, Integer> itemMap = openedChestResultResponse.getDroppedItems();
+        List<CreateUserItemRequest> createUserItemRequests = itemMap.entrySet().stream()
+                .map(entry -> CreateUserItemRequest.builder()
+                        .userId(userId)
+                        .itemId(entry.getKey())
+                        .quantity(entry.getValue())
+                        .build()
+                )
+                .toList();
+
+        List<UserItemResponse> userItemResponses = new ArrayList<>();
         createUserItemRequests.forEach(request -> {
             UserItem userItem = userItemRepository.findByUserIdAndItemId(request.getUserId(), request.getItemId());
+
             if (userItem != null) {
                 userItem.setQuantity(userItem.getQuantity() + request.getQuantity());
-                userItemRepository.save(userItem);
             } else {
-                UserItem newUserItem = mapper.toEntity(request);
-                userItemRepository.save(newUserItem);
+                userItem = mapper.toEntity(request);
             }
+
+            userItem = userItemRepository.save(userItem);
+            userItemResponses.add(mapper.toResponseDto(userItem));
         });
 
-        List<UserItem> userItems =
-                createUserItemRequests.stream().map(mapper::toEntity).toList();
-        //        userItemRepository.saveAll(userItems);
-
-        return userItems.stream().map(mapper::toResponseDto).toList();
+        return userItemResponses;
     }
 
     public List<UserItemResponse> getAllByUserId(UUID userId) {
@@ -67,7 +79,7 @@ public class UserItemService
     public UserItemResponse updateUserItemQuantity(UUID userId, UseItemRequest useItemRequest) {
         UserItem userItem = userItemRepository.findByUserIdAndItemId(userId, useItemRequest.getItemId());
         if (userItem == null) {
-            throw new AppException(ErrorCode.USER_NOT_FOUND);
+            throw new AppException(ErrorCode.USER_ITEM_NOT_FOUND);
         }
 
         int quantity = userItem.getQuantity() - useItemRequest.getQuantity();

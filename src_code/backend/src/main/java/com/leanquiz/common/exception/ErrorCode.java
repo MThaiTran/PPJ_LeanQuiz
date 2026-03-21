@@ -7,6 +7,7 @@ public enum ErrorCode {
     // System Errors: 1000-1999
     UNCATEGORIZED(1001, "Uncategorized exception"),
     WRONG_ERROR_CODE_KEY(1002, "Wrong error code key"),
+    VALIDATION_ERROR_CODE_KEY_NOT_FOUND(1003, "Validation error code key not found"),
 
     // User Errors: 2000-2999
     // Economy/ Item Errors: 3000-3999
@@ -44,7 +45,9 @@ public enum ErrorCode {
     USER_ITEM_QUANTITY_REQUIRED(7004, "User item quantity is required"),
     USER_ITEM_NOT_FOUND(7007, "User item not found"),
 
-    USER_NOT_FOUND(8007, "User not found");
+    USER_NOT_FOUND(8007, "User not found"),
+    USER_ID_REQUIRED(8001, "User ID is required"),
+    ITEM_ID_REQUIRED(8002, "Item ID is required"),;
 
     private int code;
     private String message;
