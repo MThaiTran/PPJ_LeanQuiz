@@ -263,6 +263,7 @@ CREATE TABLE chest (
     name VARCHAR(100) NOT NULL,
     description TEXT,
     price INTEGER NOT NULL,
+    total_drop_quantity INTEGER NOT NULL DEFAULT 1, -- Total items dropped when opened -- added for better control over drop rates
     
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),
