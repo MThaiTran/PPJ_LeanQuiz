@@ -32,13 +32,7 @@ public class UserItemController {
             @PathVariable UUID userId, @RequestBody @Valid UseItemRequest useItemRequest) {
         ApiResponse response = new ApiResponse<>();
 
-        UserItemResponse data = userItemService.updateUserItemQuantity(userId, useItemRequest);
-        if (data == null) {
-            response.setCode(400);
-            response.setMessage("Failed to use item. Please check if the user has enough quantity of the item.");
-        } else {
-            response.setData(data);
-        }
+        response.setData(userItemService.updateUserItemQuantity(userId, useItemRequest));
 
         return response;
     }

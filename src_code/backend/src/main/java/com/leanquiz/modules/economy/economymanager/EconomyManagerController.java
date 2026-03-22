@@ -10,7 +10,7 @@ import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultRespons
 
 import lombok.AllArgsConstructor;
 
-@RequestMapping(path = "economy-manager")
+@RequestMapping(path = "/economy-manager")
 @RestController
 @AllArgsConstructor
 public class EconomyManagerController {

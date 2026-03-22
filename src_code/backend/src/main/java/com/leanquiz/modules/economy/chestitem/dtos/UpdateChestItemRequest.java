@@ -19,7 +19,7 @@ public class UpdateChestItemRequest {
     @DecimalMin(value = "0.0", message = "CHEST_ITEM_DROP_RATE_INVALID")
     private Double dropRate;
 
-    @Min(value = 1, message = "CHEST_ITEM_MIN_DROP_QTY_INVALID")
+    @Min(value = 0, message = "CHEST_ITEM_MIN_DROP_QTY_INVALID")
     private Integer minDropQuantity;
 
     @Min(value = 1, message = "CHEST_ITEM_MAX_DROP_QTY_INVALID")

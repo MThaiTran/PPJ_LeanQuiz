@@ -1,9 +1,6 @@
 package com.leanquiz.modules.economy.useritem;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 import org.springframework.stereotype.Service;
 
@@ -51,32 +48,36 @@ public class UserItemService
 
     public List<UserItemResponse> addMultipleItemsToUser(
             UUID userId, OpenedChestResultResponse openedChestResultResponse) {
-        // Looks like n+1 query
 
-        Map<UUID, Integer> itemMap = openedChestResultResponse.getDroppedItems();
-        List<CreateUserItemRequest> createUserItemRequests = itemMap.entrySet().stream()
-                .map(entry -> CreateUserItemRequest.builder()
-                        .userId(userId)
-                        .itemId(entry.getKey())
-                        .quantity(entry.getValue())
-                        .build())
-                .toList();
+        List<CreateUserItemRequest> createUserItemRequests =
+                openedChestResultResponse.getDroppedItems().entrySet().stream()
+                        .map(entry -> CreateUserItemRequest.builder()
+                                .userId(userId)
+                                .itemId(entry.getKey())
+                                .quantity(entry.getValue())
+                                .build())
+                        .toList();
 
-        List<UserItemResponse> userItemResponses = new ArrayList<>();
+        List<UserItem> itemsToSave = new ArrayList<>();
+        List<UserItem> existingUserItems = userItemRepository.findByUserId(userId);
+        HashMap<UUID, UserItem> userItemMap = new HashMap<>();
+
+        existingUserItems.forEach(userItem -> userItemMap.put(userItem.getItemId(), userItem));
+
         createUserItemRequests.forEach(request -> {
-            UserItem userItem = userItemRepository.findByUserIdAndItemId(request.getUserId(), request.getItemId());
-
-            if (userItem != null) {
-                userItem.setQuantity(userItem.getQuantity() + request.getQuantity());
+            if (userItemMap.containsKey(request.getItemId())) {
+                UserItem existingUserItem = userItemMap.get(request.getItemId());
+                existingUserItem.setQuantity(existingUserItem.getQuantity() + request.getQuantity());
+                itemsToSave.add(existingUserItem);
             } else {
-                userItem = mapper.toEntity(request);
+                UserItem userItem = mapper.toEntity(request);
+                itemsToSave.add(userItem);
             }
-
-            userItem = userItemRepository.save(userItem);
-            userItemResponses.add(mapper.toResponseDto(userItem));
         });
 
-        return userItemResponses;
+        List<UserItem> savedItems = userItemRepository.saveAll(itemsToSave);
+
+        return savedItems.stream().map(mapper::toResponseDto).toList();
     }
 
     public List<UserItemResponse> getAllByUserId(UUID userId) {

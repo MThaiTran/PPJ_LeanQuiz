@@ -22,10 +22,11 @@ public class GlobalExceptionHandler {
         response.setMessage(ErrorCode.UNCATEGORIZED.getMessage());
 
         StackTraceElement[] stackTrace = exception.getStackTrace();
-        log.error(exception.getMessage() + "==" + exception.getClass().getName() + ": " + stackTrace[0].toString());
-        for (StackTraceElement element : stackTrace) {
-            log.error(element.toString());
-        }
+        log.error(
+                "Unhandled exception: {} == {}",
+                exception.getMessage(),
+                exception.getClass().getName(),
+                exception);
 
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
