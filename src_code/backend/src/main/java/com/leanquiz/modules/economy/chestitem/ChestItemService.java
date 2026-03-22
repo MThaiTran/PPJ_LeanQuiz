@@ -42,10 +42,15 @@ public class ChestItemService
         return mapper.toResponseDto(chestItem);
     }
 
-    public ChestItemResponse updateOneChestItem(UUID chestItemId, UpdateChestItemRequest updateChestItemRequest) {
+    public ChestItemResponse updateOneChestItem(
+            UUID chestId, UUID chestItemId, UpdateChestItemRequest updateChestItemRequest) {
         ChestItem chestItem = chestItemRepository
                 .findById(chestItemId)
                 .orElseThrow(() -> new AppException(ErrorCode.CHEST_ITEM_NOT_FOUND));
+
+        if (!chestItem.getChestId().equals(chestId)) {
+            throw new AppException(ErrorCode.CHEST_ITEM_NOT_FOUND);
+        }
 
         mapper.updateEntityFromDto(updateChestItemRequest, chestItem);
         chestItemRepository.save(chestItem);
@@ -56,7 +61,7 @@ public class ChestItemService
     public void deleteOneItemFromChest(UUID chestId, UUID chestItemId) {
         ChestItemResponse chestItemResponse = this.getOne(chestItemId);
 
-        if(!chestItemResponse.getChestId().equals(chestId)) {
+        if (!chestItemResponse.getChestId().equals(chestId)) {
             throw new AppException(ErrorCode.CHEST_ITEM_NOT_FOUND);
         }
 

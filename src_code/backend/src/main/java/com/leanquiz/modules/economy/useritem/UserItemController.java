@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;
@@ -32,7 +33,7 @@ public class UserItemController {
         ApiResponse response = new ApiResponse<>();
 
         UserItemResponse data = userItemService.updateUserItemQuantity(userId, useItemRequest);
-        if(data == null) {
+        if (data == null) {
             response.setCode(400);
             response.setMessage("Failed to use item. Please check if the user has enough quantity of the item.");
         } else {

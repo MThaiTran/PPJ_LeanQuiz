@@ -23,9 +23,6 @@ public class CreateUserItemRequest {
     private UUID itemId;
 
     @NotNull(message = "USER_ITEM_QUANTITY_REQUIRED")
-    @Min(value = 0, message = "USER_ITEM_QUANTITY_INVALID")
+    @Min(value = 1, message = "USER_ITEM_QUANTITY_INVALID")
     private Integer quantity;
-
-    @Builder.Default
-    private Boolean isEquipped = false;
 }

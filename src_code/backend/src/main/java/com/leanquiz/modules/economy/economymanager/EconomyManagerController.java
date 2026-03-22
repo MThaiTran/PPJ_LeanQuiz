@@ -1,6 +1,7 @@
 package com.leanquiz.modules.economy.economymanager;
 
 import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;

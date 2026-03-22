@@ -28,8 +28,10 @@ public class UserItem extends BaseEntity {
     private UUID itemId;
 
     @Column(name = "quantity")
-    private Integer quantity;
+    @Builder.Default
+    private Integer quantity = 1;
 
     @Column(name = "is_equipped")
-    private boolean isEquipped;
+    @Builder.Default
+    private boolean isEquipped = false;
 }

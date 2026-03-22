@@ -5,12 +5,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultResponse;
 import org.springframework.stereotype.Service;
 
 import com.leanquiz.common.base.service.BaseGenericCrudService;
 import com.leanquiz.common.exception.AppException;
 import com.leanquiz.common.exception.ErrorCode;
+import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultResponse;
 import com.leanquiz.modules.economy.useritem.dtos.CreateUserItemRequest;
 import com.leanquiz.modules.economy.useritem.dtos.UpdateUserItemRequest;
 import com.leanquiz.modules.economy.useritem.dtos.UseItemRequest;
@@ -35,7 +35,8 @@ public class UserItemService
     public UserItemResponse addOneItemToUser(UUID userId, CreateUserItemRequest createUserItemRequest) {
         createUserItemRequest.setUserId(userId);
 
-        UserItem userItem = userItemRepository.findByUserIdAndItemId(createUserItemRequest.getUserId(), createUserItemRequest.getItemId());
+        UserItem userItem = userItemRepository.findByUserIdAndItemId(
+                createUserItemRequest.getUserId(), createUserItemRequest.getItemId());
 
         if (userItem != null) {
             userItem.setQuantity(userItem.getQuantity() + createUserItemRequest.getQuantity());
@@ -44,7 +45,6 @@ public class UserItemService
         }
 
         userItem = userItemRepository.save(userItem);
-        userItemRepository.save(userItem);
 
         return mapper.toResponseDto(userItem);
     }
@@ -59,8 +59,7 @@ public class UserItemService
                         .userId(userId)
                         .itemId(entry.getKey())
                         .quantity(entry.getValue())
-                        .build()
-                )
+                        .build())
                 .toList();
 
         List<UserItemResponse> userItemResponses = new ArrayList<>();
@@ -95,8 +94,9 @@ public class UserItemService
         if (quantity < 0) {
             throw new AppException(ErrorCode.USER_ITEM_QUANTITY_INVALID);
         } else if (quantity == 0) {
+            userItem.setQuantity(0);
             userItemRepository.delete(userItem);
-            return null; // return a response indicating the item has been removed
+            return mapper.toResponseDto(userItem);
         }
         userItem.setQuantity(quantity);
         userItemRepository.save(userItem);

@@ -13,7 +13,6 @@ import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultRespons
 import com.leanquiz.modules.economy.item.ItemService;
 import com.leanquiz.modules.economy.itemtype.ItemTypeService;
 import com.leanquiz.modules.economy.useritem.UserItemService;
-import com.leanquiz.modules.economy.useritem.dtos.CreateUserItemRequest;
 
 import lombok.AllArgsConstructor;
 
@@ -65,8 +64,7 @@ public class EconomyManagerService {
                     minDropQuantity = maxDropQuantity;
                     maxDropQuantity = tmp;
                 }
-                int dropQuantity =
-                        (int) (Math.random() * (maxDropQuantity - minDropQuantity + 1)) + minDropQuantity;
+                int dropQuantity = (int) (Math.random() * (maxDropQuantity - minDropQuantity + 1)) + minDropQuantity;
 
                 if (possibleDropQuantity < dropQuantity) {
                     dropQuantity = possibleDropQuantity;
@@ -98,5 +96,4 @@ public class EconomyManagerService {
         if (index == chestItems.size()) return null;
         return chestItems.get(index);
     }
-
 }

@@ -19,9 +19,10 @@ import lombok.NoArgsConstructor;
 @Builder
 public class ItemType extends AuditableEntity {
 
-    @Column(name = "name")
+    @Column(name = "name", nullable = false)
     private String name;
 
     @Column(name = "is_deleted")
-    private boolean isDeleted;
+    @Builder.Default
+    private boolean isDeleted = false;
 }

@@ -64,12 +64,13 @@ public class ChestController
             @RequestBody @Valid UpdateChestItemRequest updateChestItemRequest) {
         ApiResponse response = new ApiResponse<>();
 
-        response.setData(chestItemService.updateOneChestItem(chestItemId, updateChestItemRequest));
+        response.setData(chestItemService.updateOneChestItem(chestId, chestItemId, updateChestItemRequest));
         return response;
     }
 
     @DeleteMapping("/{chestId}/items/{chestItemId}")
-    public ApiResponse<Void> deleteOneItemFromChest(@PathVariable("chestId") UUID chestId, @PathVariable("chestItemId") UUID chestItemId) {
+    public ApiResponse<Void> deleteOneItemFromChest(
+            @PathVariable("chestId") UUID chestId, @PathVariable("chestItemId") UUID chestItemId) {
         ApiResponse response = new ApiResponse<>();
 
         chestItemService.deleteOneItemFromChest(chestId, chestItemId);

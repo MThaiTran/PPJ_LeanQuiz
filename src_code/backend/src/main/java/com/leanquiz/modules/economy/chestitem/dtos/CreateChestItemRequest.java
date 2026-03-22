@@ -31,5 +31,6 @@ public class CreateChestItemRequest {
     private Integer minDropQuantity;
 
     @NotNull(message = "CHEST_ITEM_MAX_DROP_QTY_REQUIRED")
+    @Min(value = 1, message = "CHEST_ITEM_MAX_DROP_QTY_INVALID")
     private Integer maxDropQuantity;
 }

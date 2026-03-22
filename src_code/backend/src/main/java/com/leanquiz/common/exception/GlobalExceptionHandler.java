@@ -2,12 +2,16 @@ package com.leanquiz.common.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import com.leanquiz.common.api.ApiResponse;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -17,9 +21,11 @@ public class GlobalExceptionHandler {
         response.setCode(ErrorCode.UNCATEGORIZED.getCode());
         response.setMessage(ErrorCode.UNCATEGORIZED.getMessage());
 
-        ErrorEntity errorEntity =
-                new ErrorEntity(exception.getMessage(), exception.getClass().getName(), exception.getStackTrace());
-        response.setData(errorEntity);
+        StackTraceElement[] stackTrace = exception.getStackTrace();
+        log.error(exception.getMessage() + "==" + exception.getClass().getName() + ": " + stackTrace[0].toString());
+        for (StackTraceElement element : stackTrace) {
+            log.error(element.toString());
+        }
 
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
@@ -35,13 +41,14 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(value = MethodArgumentNotValidException.class)
     ResponseEntity<ApiResponse> handlingValidationException(MethodArgumentNotValidException exception) {
-        String enumKey = exception.getFieldError().getDefaultMessage();
+        FieldError fieldError = exception.getFieldError();
+        String enumKey = (fieldError != null) ? fieldError.getDefaultMessage() : null;
 
         ErrorCode errorCode = null;
 
         ApiResponse response = new ApiResponse<>();
 
-        if(enumKey == null) {
+        if (enumKey == null) {
             response.setCode(ErrorCode.VALIDATION_ERROR_CODE_KEY_NOT_FOUND.getCode());
             response.setMessage(ErrorCode.VALIDATION_ERROR_CODE_KEY_NOT_FOUND.getMessage());
             return ResponseEntity.badRequest().body(response);

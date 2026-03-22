@@ -263,7 +263,7 @@ CREATE TABLE chest (
     name VARCHAR(100) NOT NULL,
     description TEXT,
     price INTEGER NOT NULL,
-    total_drop_quantity INTEGER DEFAULT 1, -- Total items dropped when opened -- added for better control over drop rates
+    total_drop_quantity INTEGER NOT NULL DEFAULT 1, -- Total items dropped when opened -- added for better control over drop rates
     
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),
@@ -279,7 +279,7 @@ CREATE TABLE chest_item (
     chest_id UUID REFERENCES chest(id),
     item_id UUID REFERENCES item(id),
     drop_rate DOUBLE PRECISION NOT NULL, -- e.g., 0.05 for 5%
-    min_drop_quantity INTEGER DEFAULT 1,
+    min_drop_quantity INTEGER DEFAULT 0,
     max_drop_quantity INTEGER DEFAULT 1,
     
     created_at TIMESTAMP DEFAULT NOW(),

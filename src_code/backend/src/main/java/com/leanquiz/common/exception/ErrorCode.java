@@ -50,7 +50,8 @@ public enum ErrorCode {
     USER_NOT_FOUND(8007, "User not found"),
     USER_ID_REQUIRED(8001, "User ID is required"),
     ITEM_ID_REQUIRED(8002, "Item ID is required"),
-    CHEST_ID_REQUIRED(8003, "Chest ID is required"),;
+    CHEST_ID_REQUIRED(8003, "Chest ID is required"),
+    ;
 
     private int code;
     private String message;

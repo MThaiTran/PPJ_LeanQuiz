@@ -21,21 +21,24 @@ import lombok.NoArgsConstructor;
 @Builder
 public class ChestItem extends BaseEntity {
 
-    @Column(name = "chest_id", nullable = true)
+    @Column(name = "chest_id")
     private UUID chestId;
 
-    @Column(name = "item_id", nullable = true)
+    @Column(name = "item_id")
     private UUID itemId;
 
     @Column(name = "drop_rate", nullable = false)
     private Double dropRate;
 
-    @Column(name = "min_drop_quantity", nullable = true)
-    private Integer minDropQuantity;
+    @Column(name = "min_drop_quantity")
+    @Builder.Default
+    private Integer minDropQuantity = 0;
 
-    @Column(name = "max_drop_quantity", nullable = true)
-    private Integer maxDropQuantity;
+    @Column(name = "max_drop_quantity")
+    @Builder.Default
+    private Integer maxDropQuantity = 1;
 
     @Column(name = "is_deleted")
-    private boolean isDeleted;
+    @Builder.Default
+    private boolean isDeleted = false;
 }

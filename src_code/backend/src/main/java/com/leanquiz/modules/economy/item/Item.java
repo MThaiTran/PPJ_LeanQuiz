@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 import com.leanquiz.common.base.entity.AuditableEntity;
+import com.leanquiz.common.constants.StatusConstant;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,24 +25,27 @@ public class Item extends AuditableEntity {
     @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "description", nullable = true)
+    @Column(name = "description")
     private String description;
 
     @Column(name = "price", nullable = false)
     private int price;
 
-    @Column(name = "image_url", nullable = true)
+    @Column(name = "image_url")
     private String imageUrl;
 
-    @Column(name = "tier", nullable = false)
-    private int tier;
+    @Column(name = "tier")
+    @Builder.Default
+    private int tier = 1;
 
-    @Column(name = "item_type_id", nullable = true)
+    @Column(name = "item_type_id")
     private UUID itemTypeId;
 
-    @Column(name = "status", nullable = false)
-    private String status;
+    @Column(name = "status")
+    @Builder.Default
+    private String status = StatusConstant.STATUS_ACTIVE;
 
-    @Column(name = "is_deleted", nullable = false)
-    private boolean isDeleted;
+    @Column(name = "is_deleted")
+    @Builder.Default
+    private boolean isDeleted = false;
 }
