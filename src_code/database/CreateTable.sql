@@ -279,7 +279,7 @@ CREATE TABLE chest_item (
     chest_id UUID REFERENCES chest(id),
     item_id UUID REFERENCES item(id),
     drop_rate DOUBLE PRECISION NOT NULL, -- e.g., 0.05 for 5%
-    min_drop_quantity INTEGER DEFAULT 0,
+    min_drop_quantity INTEGER DEFAULT 1,
     max_drop_quantity INTEGER DEFAULT 1,
     
     created_at TIMESTAMP DEFAULT NOW(),

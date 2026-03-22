@@ -27,7 +27,7 @@ public class CreateChestItemRequest {
     private Double dropRate;
 
     @NotNull(message = "CHEST_ITEM_MIN_DROP_QTY_REQUIRED")
-    @Min(value = 0, message = "CHEST_ITEM_MIN_DROP_QTY_INVALID")
+    @Min(value = 1, message = "CHEST_ITEM_MIN_DROP_QTY_INVALID")
     private Integer minDropQuantity;
 
     @NotNull(message = "CHEST_ITEM_MAX_DROP_QTY_REQUIRED")

@@ -21,7 +21,6 @@ public class GlobalExceptionHandler {
         response.setCode(ErrorCode.UNCATEGORIZED.getCode());
         response.setMessage(ErrorCode.UNCATEGORIZED.getMessage());
 
-        StackTraceElement[] stackTrace = exception.getStackTrace();
         log.error(
                 "Unhandled exception: {} == {}",
                 exception.getMessage(),

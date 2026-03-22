@@ -32,7 +32,7 @@ public class ChestItem extends BaseEntity {
 
     @Column(name = "min_drop_quantity")
     @Builder.Default
-    private Integer minDropQuantity = 0;
+    private Integer minDropQuantity = 1;
 
     @Column(name = "max_drop_quantity")
     @Builder.Default
