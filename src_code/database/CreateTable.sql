@@ -308,6 +308,10 @@ CREATE TABLE match_room (
     start_time TIMESTAMP,
     room_status VARCHAR(20) DEFAULT 'WAITING', -- WAITING, IN_PROGRESS, FINISHED
     room_id VARCHAR(50), -- Redis Room ID reference
+    room_level INTEGER DEFAULT 1, -- For future use (e.g., Beginner, Intermediate, Advanced)
+    room_capacity INTEGER DEFAULT 2, -- Max participants
+    room_elo INTEGER DEFAULT 0, -- Average ELO of participants for matchmaking
+    number_of_questions INTEGER DEFAULT 5, -- Number of questions in the match
     
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),

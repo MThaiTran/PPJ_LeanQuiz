@@ -32,6 +32,22 @@ public class MatchRoom extends AuditableEntity {
     @Column(name = "room_id")
     private String roomId;
 
+    @Column(name = "room_level")
+    @Builder.Default
+    private int roomLevel = 1;
+
+    @Column(name = "room_capacity")
+    @Builder.Default
+    private int roomCapacity = 2;
+
+    @Column(name = "room_elo")
+    @Builder.Default
+    private int roomElo = 0;
+
+    @Column(name = "number_of_questions")
+    @Builder.Default
+    private int numberOfQuestions = 5;
+
     @Column(name = "is_deleted")
     @Builder.Default
     private boolean isDeleted = false;
