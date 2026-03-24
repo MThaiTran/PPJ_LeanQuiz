@@ -28,7 +28,7 @@ public enum ErrorCode {
     CHEST_TOTAL_DROP_QTY_INVALID(4005, "Chest total drop quantity is invalid"),
 
     CHEST_ITEM_CHEST_ID_REQUIRED(5000, "Chest ID is required"),
-    CHEST_ITEM_ITEM_ID_REQUIRED(5001, "Item ID is required"),
+    CHEST_ITEM_ITEM_ID_REQUIRED(5001, "Chest item - Item ID is required"),
     CHEST_ITEM_DROP_RATE_REQUIRED(5002, "Chest item drop rate is required"),
     CHEST_ITEM_MIN_DROP_QTY_INVALID(5003, "Chest item minimum drop quantity is invalid"),
     CHEST_ITEM_MAX_DROP_QTY_INVALID(5004, "Chest item maximum drop quantity is invalid"),
@@ -51,10 +51,32 @@ public enum ErrorCode {
     USER_ID_REQUIRED(8001, "User ID is required"),
     ITEM_ID_REQUIRED(8002, "Item ID is required"),
     CHEST_ID_REQUIRED(8003, "Chest ID is required"),
+
+    // Competitive module not found errors: 9000+
+    MATCH_MODE_NOT_FOUND(9007, "Match mode not found"),
+    MATCH_MODE_NAME_REQUIRED(9000, "Match mode name is required"),
+    MATCH_MODE_NAME_INVALID(9001, "Match mode name is invalid"),
+
+    MATCH_PARTICIPANT_NOT_FOUND(10001, "Match participant not found"),
+    MATCH_PARTICIPANT_SCORE_INVALID(10002, "Match participant score is invalid"),
+    MATCH_PARTICIPANT_ELO_CHANGE_INVALID(10003, "Match participant elo change is invalid"),
+    MATCH_PARTICIPANT_MATCH_ROOM_ID_REQUIRED(10004, "Match participant match room ID is required"),
+    MATCH_PARTICIPANT_USER_ID_REQUIRED(10005, "Match participant user ID is required"),
+
+    MATCH_QUESTION_NOT_FOUND(11001, "Match question not found"),
+    MATCH_QUESTION_MATCH_ROOM_ID_REQUIRED(11002, "Match question match room ID is required"),
+    MATCH_QUESTION_QUESTION_ID_REQUIRED(11003, "Match question question ID is required"),
+
+    MATCH_ROOM_NOT_FOUND(12001, "Match room not found"),
+
+    H2H_STAT_NOT_FOUND(13001, "H2H stat not found"),
+    H2H_STAT_SCORE_USER1_INVALID(13002, "H2H stat score for user 1 is invalid"),
+    H2H_STAT_SCORE_USER2_INVALID(13003, "H2H stat score for user 2 is invalid")
+
     ;
 
-    private int code;
-    private String message;
+    private final int code;
+    private final String message;
 
     ErrorCode(int code, String message) {
         this.code = code;
