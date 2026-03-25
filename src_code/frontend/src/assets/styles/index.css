@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  /* 1. The 60% - Backgrounds & Containers */
+  --color-surface: #0f172a; /* Dark Navy for main backgrounds */
+  --color-surface-card: #1e293b; /* Slightly lighter navy for cards and containers */
+
+  /* 2. The 10% & 30% - Your Brand Oranges */
+  --color-brand: #ff9500; /* Bold Orange (Primary buttons, active states) */
+  --color-brand-hover: #e68600; /* Darker Orange (Button hover states) */
+  --color-brand-light: #ffd599; /* Pastel Orange (Badges, accents, highlights) */
+
+  /* 3. The Text Hierarchy */
+  --color-content-primary: #f1f5f9; /* Off-white for main text */
+  --color-content-secondary: #262626; /* Cool grey for secondary text */
+  --color-content-secondary-hover: #171717; /* Darker grey for hover states on secondary text */
+  --color-content-muted: #59595a; /* Muted grey for less important text */
+
+  /* 4. Semantic Game Colors */
+  --color-game-success: #22c55e; /* Green for correct answers */
+  --color-game-error: #ef4444; /* Red for incorrect answers */
+  --color-game-warning: #f97316; /* Orange for hints or partial credit */
+  --color-game-legendary: #facc15; /* Yellow for legendary status or special achievements */
+
+  /* Your custom font sizes and shadows */
+  --font-size-nav: 15px;
+  --shadow-legendary: 0 0 15px rgba(250, 204, 21, 0.5);
+}
