@@ -1,23 +1,23 @@
 package com.leanquiz.modules.economy.chest;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import com.leanquiz.modules.economy.chestitem.ChestItem;
+import jakarta.persistence.*;
 
 import com.leanquiz.common.base.entity.AuditableEntity;
 import com.leanquiz.common.constants.StatusConstant;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
+
+import java.util.List;
 
 @Entity
 @Table(name = "chest")
-@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
+@SuperBuilder
+@Getter
+@Setter
 public class Chest extends AuditableEntity {
 
     @Column(name = "name", nullable = false)
@@ -40,4 +40,8 @@ public class Chest extends AuditableEntity {
     @Column(name = "is_deleted")
     @Builder.Default
     private boolean isDeleted = false;
+
+    @OneToMany(mappedBy = "chest", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<ChestItem> chestItems;
+
 }

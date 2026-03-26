@@ -1,7 +1,8 @@
 package com.leanquiz.modules.economy.item;
 
-import java.util.UUID;
+import java.util.List;
 
+import com.leanquiz.modules.economy.chestitem.ChestItem;
 import com.leanquiz.modules.economy.itemtype.ItemType;
 import jakarta.persistence.*;
 
@@ -9,14 +10,15 @@ import com.leanquiz.common.base.entity.AuditableEntity;
 import com.leanquiz.common.constants.StatusConstant;
 
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 @Table(name = "item")
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
 @Getter
 @Setter
+@SuperBuilder
 public class Item extends AuditableEntity {
 
     @Column(name = "name", nullable = false)
@@ -35,7 +37,7 @@ public class Item extends AuditableEntity {
     @Builder.Default
     private int tier = 1;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "item_type_id")
     private ItemType itemType;
 
@@ -46,4 +48,7 @@ public class Item extends AuditableEntity {
     @Column(name = "is_deleted")
     @Builder.Default
     private boolean isDeleted = false;
+
+    @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ChestItem> chestItems;
 }

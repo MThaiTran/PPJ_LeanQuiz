@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import com.leanquiz.common.base.entity.AuditableEntity;
 
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.util.List;
 
@@ -13,9 +14,9 @@ import java.util.List;
 @Table(name = "item_type")
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
 @Getter
 @Setter
+@SuperBuilder
 public class ItemType extends AuditableEntity {
 
     @Column(name = "name", nullable = false)

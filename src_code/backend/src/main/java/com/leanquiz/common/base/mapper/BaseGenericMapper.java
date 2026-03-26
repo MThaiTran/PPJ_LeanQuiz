@@ -2,7 +2,7 @@ package com.leanquiz.common.base.mapper;
 
 import org.mapstruct.MappingTarget;
 
-public abstract interface BaseGenericMapper<T, CreateRequestDto, UpdateRequestDto, ResponseDto> {
+public interface BaseGenericMapper<T, CreateRequestDto, UpdateRequestDto, ResponseDto> {
 
     T toEntity(CreateRequestDto createRequestDto);
 
