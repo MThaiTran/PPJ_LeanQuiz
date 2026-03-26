@@ -15,6 +15,8 @@ const rewardProfiles: Record<string, RewardPreview[]> = {
     { item: "Small Gem Bundle", rarity: "Common", dropRate: "55%" },
     { item: "XP Scroll", rarity: "Common", dropRate: "25%" },
     { item: "Lucky Key", rarity: "Rare", dropRate: "15%" },
+    { item: "Lucky Key", rarity: "Rare", dropRate: "15%" },
+    { item: "Lucky Key", rarity: "Rare", dropRate: "15%" },
     { item: "Arena Ticket", rarity: "Epic", dropRate: "5%" },
   ],
   silver: [
