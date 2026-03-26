@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.leanquiz.modules.economy.chestitem.ChestItem;
 import com.leanquiz.modules.economy.itemtype.ItemType;
+import com.leanquiz.modules.economy.useritem.UserItem;
 import jakarta.persistence.*;
 
 import com.leanquiz.common.base.entity.AuditableEntity;
@@ -51,4 +52,7 @@ public class Item extends AuditableEntity {
 
     @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ChestItem> chestItems;
+
+    @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<UserItem> userItems;
 }

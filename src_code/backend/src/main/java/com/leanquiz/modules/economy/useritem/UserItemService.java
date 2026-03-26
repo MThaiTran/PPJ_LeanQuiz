@@ -2,6 +2,7 @@ package com.leanquiz.modules.economy.useritem;
 
 import java.util.*;
 
+import com.leanquiz.modules.economy.useritem.dtos.DetailUserItemResponse;
 import org.springframework.stereotype.Service;
 
 import com.leanquiz.common.base.service.BaseGenericCrudService;
@@ -11,11 +12,10 @@ import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultRespons
 import com.leanquiz.modules.economy.useritem.dtos.CreateUserItemRequest;
 import com.leanquiz.modules.economy.useritem.dtos.UpdateUserItemRequest;
 import com.leanquiz.modules.economy.useritem.dtos.UseItemRequest;
-import com.leanquiz.modules.economy.useritem.dtos.UserItemResponse;
 
 @Service
 public class UserItemService
-        extends BaseGenericCrudService<UserItem, UUID, UserItemResponse, CreateUserItemRequest, UpdateUserItemRequest> {
+        extends BaseGenericCrudService<UserItem, UUID, DetailUserItemResponse, CreateUserItemRequest, UpdateUserItemRequest> {
 
     private final UserItemRepository userItemRepository;
 
@@ -29,7 +29,7 @@ public class UserItemService
         return ErrorCode.USER_ITEM_NOT_FOUND;
     }
 
-    public UserItemResponse addOneItemToUser(UUID userId, CreateUserItemRequest createUserItemRequest) {
+    public DetailUserItemResponse addOneItemToUser(UUID userId, CreateUserItemRequest createUserItemRequest) {
         createUserItemRequest.setUserId(userId);
 
         UserItem userItem = userItemRepository.findByUserIdAndItemId(
@@ -46,7 +46,7 @@ public class UserItemService
         return mapper.toResponseDto(userItem);
     }
 
-    public List<UserItemResponse> addMultipleItemsToUser(
+    public List<DetailUserItemResponse> addMultipleItemsToUser(
             UUID userId, OpenedChestResultResponse openedChestResultResponse) {
 
         List<CreateUserItemRequest> createUserItemRequests =
@@ -62,7 +62,7 @@ public class UserItemService
         List<UserItem> existingUserItems = userItemRepository.findByUserId(userId);
         HashMap<UUID, UserItem> userItemMap = new HashMap<>();
 
-        existingUserItems.forEach(userItem -> userItemMap.put(userItem.getItemId(), userItem));
+        existingUserItems.forEach(userItem -> userItemMap.put(userItem.getItem().getId(), userItem));
 
         createUserItemRequests.forEach(request -> {
             if (userItemMap.containsKey(request.getItemId())) {
@@ -80,12 +80,12 @@ public class UserItemService
         return savedItems.stream().map(mapper::toResponseDto).toList();
     }
 
-    public List<UserItemResponse> getAllByUserId(UUID userId) {
+    public List<DetailUserItemResponse> getAllByUserId(UUID userId) {
         List<UserItem> userItems = userItemRepository.findByUserId(userId);
         return userItems.stream().map(mapper::toResponseDto).toList();
     }
 
-    public UserItemResponse updateUserItemQuantity(UUID userId, UseItemRequest useItemRequest) {
+    public DetailUserItemResponse updateUserItemQuantity(UUID userId, UseItemRequest useItemRequest) {
         UserItem userItem = userItemRepository.findByUserIdAndItemId(userId, useItemRequest.getItemId());
         if (userItem == null) {
             throw new AppException(ErrorCode.USER_ITEM_NOT_FOUND);

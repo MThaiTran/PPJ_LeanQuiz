@@ -3,13 +3,15 @@ package com.leanquiz.modules.economy.useritem;
 import java.util.List;
 import java.util.UUID;
 
+import com.leanquiz.modules.economy.useritem.dtos.DetailUserItemResponse;
+import com.leanquiz.modules.mock.user.DetailUserResponse;
+import com.leanquiz.modules.mock.user.UserService;
 import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;
 import com.leanquiz.modules.economy.useritem.dtos.UseItemRequest;
-import com.leanquiz.modules.economy.useritem.dtos.UserItemResponse;
 
 import lombok.AllArgsConstructor;
 
@@ -18,17 +20,18 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class UserItemController {
     private final UserItemService userItemService;
+    private final UserService userService;
 
     @GetMapping()
-    public ApiResponse<List<UserItemResponse>> getUserItems(@PathVariable UUID userId) {
+    public ApiResponse<DetailUserResponse> getUserItemsByUserId(@PathVariable UUID userId) {
         ApiResponse response = new ApiResponse<>();
-        response.setData(userItemService.getAllByUserId(userId));
+        response.setData(userService.getUserItemsByUserId(userId));
 
         return response;
     }
 
     @PostMapping()
-    public ApiResponse<UserItemResponse> useOneItem(
+    public ApiResponse<DetailUserItemResponse> useOneItem(
             @PathVariable UUID userId, @RequestBody @Valid UseItemRequest useItemRequest) {
         ApiResponse response = new ApiResponse<>();
 
