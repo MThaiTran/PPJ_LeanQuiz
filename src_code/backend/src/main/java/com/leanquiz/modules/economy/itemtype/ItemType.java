@@ -1,22 +1,21 @@
 package com.leanquiz.modules.economy.itemtype;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import com.leanquiz.modules.economy.item.Item;
+import jakarta.persistence.*;
 
 import com.leanquiz.common.base.entity.AuditableEntity;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "item_type")
-@Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Getter
+@Setter
 public class ItemType extends AuditableEntity {
 
     @Column(name = "name", nullable = false)
@@ -25,4 +24,7 @@ public class ItemType extends AuditableEntity {
     @Column(name = "is_deleted")
     @Builder.Default
     private boolean isDeleted = false;
+
+    @OneToMany(mappedBy = "itemType", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Item> items;
 }

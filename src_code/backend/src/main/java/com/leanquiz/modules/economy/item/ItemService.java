@@ -2,6 +2,9 @@ package com.leanquiz.modules.economy.item;
 
 import java.util.UUID;
 
+import com.leanquiz.common.exception.AppException;
+import com.leanquiz.modules.economy.itemtype.ItemType;
+import com.leanquiz.modules.economy.itemtype.ItemTypeRepository;
 import org.springframework.stereotype.Service;
 
 import com.leanquiz.common.base.service.BaseGenericCrudService;

@@ -3,6 +3,9 @@ package com.leanquiz.modules.economy.item.dtos;
 import java.sql.Timestamp;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.leanquiz.modules.economy.itemtype.ItemType;
+import com.leanquiz.modules.economy.itemtype.dtos.ItemTypeResponse;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,5 +24,5 @@ public class ItemResponse {
     private int price;
     private String imageUrl;
     private int tier;
-    private UUID itemTypeId;
+    private ItemTypeResponse itemType;
 }

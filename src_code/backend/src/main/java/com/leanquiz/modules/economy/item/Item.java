@@ -2,24 +2,21 @@ package com.leanquiz.modules.economy.item;
 
 import java.util.UUID;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import com.leanquiz.modules.economy.itemtype.ItemType;
+import jakarta.persistence.*;
 
 import com.leanquiz.common.base.entity.AuditableEntity;
 import com.leanquiz.common.constants.StatusConstant;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Table(name = "item")
 @Entity
-@Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Getter
+@Setter
 public class Item extends AuditableEntity {
 
     @Column(name = "name", nullable = false)
@@ -38,8 +35,9 @@ public class Item extends AuditableEntity {
     @Builder.Default
     private int tier = 1;
 
-    @Column(name = "item_type_id")
-    private UUID itemTypeId;
+    @ManyToOne()
+    @JoinColumn(name = "item_type_id")
+    private ItemType itemType;
 
     @Column(name = "status")
     @Builder.Default

@@ -3,6 +3,7 @@ package com.leanquiz.modules.economy.itemtype.dtos;
 import java.sql.Timestamp;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
