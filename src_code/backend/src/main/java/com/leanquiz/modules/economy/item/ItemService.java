@@ -35,13 +35,13 @@ public class ItemService
     }
 
     public List<SimpleItemResponse> getAllItemByItemTypeId(UUID itemTypeId) {
-        return itemRepository.findByItemTypeId(itemTypeId).stream().toList().stream()
+        return itemRepository.findByItemTypeId(itemTypeId).stream()
                 .map(mapper::toResponseDto)
                 .toList();
     }
 
     public List<DetailItemResponse> getAllItemWithDetail() {
-        return itemRepository.findAllWithDetail().stream().toList().stream()
+        return itemRepository.findAllWithDetail().stream()
                 .map(((ItemMapper) mapper)::toDetailResponse)
                 .toList();
     }

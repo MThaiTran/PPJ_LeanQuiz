@@ -26,6 +26,6 @@ public class ItemType extends AuditableEntity {
     @Builder.Default
     private boolean isDeleted = false;
 
-    @OneToMany(mappedBy = "itemType", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "itemType", cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY)
     private List<Item> items;
 }
