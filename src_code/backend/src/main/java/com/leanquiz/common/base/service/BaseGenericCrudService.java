@@ -11,29 +11,29 @@ import com.leanquiz.common.exception.ErrorCode;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
-public abstract class BaseGenericCrudService<T, ID, ResponseDto, CreateRequestDto, UpdateRequestDto> {
+public abstract class BaseGenericCrudService<T, ID, SimpleResponseDto, CreateRequestDto, UpdateRequestDto> {
     protected final JpaRepository<T, ID> repository;
-    protected final BaseGenericMapper<T, CreateRequestDto, UpdateRequestDto, ResponseDto> mapper;
+    protected final BaseGenericMapper<T, CreateRequestDto, UpdateRequestDto, SimpleResponseDto> mapper;
 
     protected abstract ErrorCode getEntityNotFoundErrorCode();
 
-    public ResponseDto createOne(CreateRequestDto createRequestDto) {
+    public SimpleResponseDto createOne(CreateRequestDto createRequestDto) {
         T entity = mapper.toEntity(createRequestDto);
 
         entity = repository.save(entity);
         return mapper.toResponseDto(entity);
     }
 
-    public ResponseDto getOne(ID id) {
+    public SimpleResponseDto getOne(ID id) {
         T entity = repository.findById(id).orElseThrow(() -> new AppException(getEntityNotFoundErrorCode()));
         return mapper.toResponseDto(entity);
     }
 
-    public List<ResponseDto> getAll() {
+    public List<SimpleResponseDto> getAll() {
         return repository.findAll().stream().map(mapper::toResponseDto).toList();
     }
 
-    public ResponseDto updateOne(ID id, UpdateRequestDto updateRequestDto) {
+    public SimpleResponseDto updateOne(ID id, UpdateRequestDto updateRequestDto) {
         T entity = repository.findById(id).orElseThrow(() -> new AppException(getEntityNotFoundErrorCode()));
 
         mapper.updateEntityFromDto(updateRequestDto, entity);

@@ -1,7 +1,9 @@
-package com.leanquiz.modules.economy.itemtype.dtos;
+package com.leanquiz.modules.economy.item.dtos;
 
 import java.sql.Timestamp;
 import java.util.UUID;
+
+import com.leanquiz.modules.economy.itemtype.dtos.SimpleItemTypeResponse;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,9 +14,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ItemTypeResponse {
+public class DetailItemResponse {
     private UUID id;
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private String name;
+    private String description;
+    private int price;
+    private String imageUrl;
+    private int tier;
+    private SimpleItemTypeResponse itemType;
 }
