@@ -1,4 +1,4 @@
-package com.leanquiz.modules.economy.chestitem.dtos;
+package com.leanquiz.modules.economy.item.dtos;
 
 import java.sql.Timestamp;
 import java.util.UUID;
@@ -12,13 +12,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ChestItemResponse {
+public class SimpleItemResponse {
     private UUID id;
     private Timestamp createdAt;
     private Timestamp updatedAt;
-    private UUID chestId;
-    private UUID itemId;
-    private Double dropRate;
-    private Integer minDropQuantity;
-    private Integer maxDropQuantity;
+    private String name;
+    private String description;
+    private int price;
+    private String imageUrl;
+    private int tier;
 }

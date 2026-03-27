@@ -2,6 +2,7 @@ package com.leanquiz.modules.economy.economymanager;
 
 import jakarta.validation.Valid;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;
@@ -17,10 +18,11 @@ public class EconomyManagerController {
     private final EconomyManagerService economyManagerService;
 
     @PostMapping("/open-chest")
-    public ApiResponse<OpenedChestResultResponse> openChest(@RequestBody @Valid OpenChestRequest openChestRequest) {
-        ApiResponse response = new ApiResponse<>();
+    public ResponseEntity<ApiResponse<OpenedChestResultResponse>> openChest(
+            @RequestBody @Valid OpenChestRequest openChestRequest) {
+        ApiResponse<OpenedChestResultResponse> response = new ApiResponse<>();
 
         response.setData(economyManagerService.openOneChest(openChestRequest));
-        return response;
+        return ResponseEntity.ok(response);
     }
 }
