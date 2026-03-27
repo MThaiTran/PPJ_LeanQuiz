@@ -1,7 +1,5 @@
 package com.leanquiz.modules.economy.useritem.dtos;
 
-import java.util.UUID;
-
 import jakarta.validation.constraints.Min;
 
 import lombok.AllArgsConstructor;

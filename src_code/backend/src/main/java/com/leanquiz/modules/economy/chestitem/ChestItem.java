@@ -1,12 +1,10 @@
 package com.leanquiz.modules.economy.chestitem;
 
-import java.util.UUID;
-
-import com.leanquiz.modules.economy.chest.Chest;
-import com.leanquiz.modules.economy.item.Item;
 import jakarta.persistence.*;
 
 import com.leanquiz.common.base.entity.BaseEntity;
+import com.leanquiz.modules.economy.chest.Chest;
+import com.leanquiz.modules.economy.item.Item;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;

@@ -12,7 +12,8 @@ import com.leanquiz.modules.economy.itemtype.dtos.UpdateItemTypeRequest;
 
 @Service
 public class ItemTypeService
-        extends BaseGenericCrudService<ItemType, UUID, SimpleItemTypeResponse, CreateItemTypeRequest, UpdateItemTypeRequest> {
+        extends BaseGenericCrudService<
+                ItemType, UUID, SimpleItemTypeResponse, CreateItemTypeRequest, UpdateItemTypeRequest> {
 
     public ItemTypeService(ItemTypeRepository repository, ItemTypeMapper mapper) {
         super(repository, mapper);

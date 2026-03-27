@@ -1,23 +1,18 @@
 package com.leanquiz.modules.economy.item;
 
-import com.leanquiz.modules.economy.item.dtos.SimpleItemResponse;
-import com.leanquiz.modules.economy.itemtype.ItemType;
-import com.leanquiz.modules.economy.itemtype.ItemTypeMapper;
 import org.mapstruct.*;
-import org.mapstruct.Builder;
 
 import com.leanquiz.common.base.mapper.BaseGenericMapper;
 import com.leanquiz.modules.economy.item.dtos.CreateItemRequest;
 import com.leanquiz.modules.economy.item.dtos.DetailItemResponse;
+import com.leanquiz.modules.economy.item.dtos.SimpleItemResponse;
 import com.leanquiz.modules.economy.item.dtos.UpdateItemRequest;
-
-import java.util.UUID;
+import com.leanquiz.modules.economy.itemtype.ItemTypeMapper;
 
 @Mapper(
         componentModel = MappingConstants.ComponentModel.SPRING,
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
-        uses = ItemTypeMapper.class
-)
+        uses = ItemTypeMapper.class)
 public interface ItemMapper extends BaseGenericMapper<Item, CreateItemRequest, UpdateItemRequest, SimpleItemResponse> {
 
     @Override
@@ -29,5 +24,4 @@ public interface ItemMapper extends BaseGenericMapper<Item, CreateItemRequest, U
     @Override
     @Mapping(target = "itemType", ignore = true)
     void updateEntityFromDto(UpdateItemRequest updateItemRequest, @MappingTarget Item entity);
-
 }

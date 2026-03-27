@@ -1,14 +1,14 @@
 package com.leanquiz.modules.economy.itemtype;
 
-import com.leanquiz.modules.economy.item.Item;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 import com.leanquiz.common.base.entity.AuditableEntity;
+import com.leanquiz.modules.economy.item.Item;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-
-import java.util.List;
 
 @Entity
 @Table(name = "item_type")

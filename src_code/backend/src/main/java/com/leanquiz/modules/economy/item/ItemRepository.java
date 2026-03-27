@@ -13,13 +13,9 @@ public interface ItemRepository extends JpaRepository<Item, UUID> {
 
     List<Item> findByItemTypeId(UUID itemTypeId);
 
-    @Query("SELECT i FROM Item i " +
-            "LEFT JOIN FETCH i.itemType")
+    @Query("SELECT i FROM Item i " + "LEFT JOIN FETCH i.itemType")
     List<Item> findAllWithDetail();
 
-    @Query("SELECT i FROM Item i " +
-            "LEFT JOIN FETCH i.itemType " +
-            "WHERE i.id = :id")
+    @Query("SELECT i FROM Item i " + "LEFT JOIN FETCH i.itemType " + "WHERE i.id = :id")
     Optional<Item> findByIdWithDetail(UUID id);
-
 }

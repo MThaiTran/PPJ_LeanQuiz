@@ -1,12 +1,10 @@
 package com.leanquiz.modules.economy.useritem;
 
-import java.util.UUID;
-
-import com.leanquiz.modules.economy.item.Item;
-import com.leanquiz.modules.mock.user.User;
 import jakarta.persistence.*;
 
 import com.leanquiz.common.base.entity.BaseEntity;
+import com.leanquiz.modules.economy.item.Item;
+import com.leanquiz.modules.mock.user.User;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;

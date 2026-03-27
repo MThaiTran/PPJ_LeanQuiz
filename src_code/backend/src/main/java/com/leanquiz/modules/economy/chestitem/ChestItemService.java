@@ -1,23 +1,20 @@
 package com.leanquiz.modules.economy.chestitem;
 
-import java.util.List;
 import java.util.UUID;
 
-import com.leanquiz.common.exception.AppException;
-import com.leanquiz.modules.economy.chest.Chest;
-import com.leanquiz.modules.economy.chest.ChestRepository;
-import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
-import com.leanquiz.modules.economy.item.Item;
-import com.leanquiz.modules.economy.item.ItemRepository;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import com.leanquiz.common.base.service.BaseGenericCrudService;
+import com.leanquiz.common.exception.AppException;
 import com.leanquiz.common.exception.ErrorCode;
+import com.leanquiz.modules.economy.chest.Chest;
+import com.leanquiz.modules.economy.chest.ChestRepository;
 import com.leanquiz.modules.economy.chestitem.dtos.CreateChestItemRequest;
+import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
 import com.leanquiz.modules.economy.chestitem.dtos.UpdateChestItemRequest;
+import com.leanquiz.modules.economy.item.Item;
+import com.leanquiz.modules.economy.item.ItemRepository;
+
+import lombok.AllArgsConstructor;
 
 @Service
 @AllArgsConstructor
@@ -43,7 +40,7 @@ public class ChestItemService {
             throw new AppException(ErrorCode.CHEST_NOT_FOUND);
         }
 
-        if(!itemRepository.existsById(createChestItemRequest.getItemId())){
+        if (!itemRepository.existsById(createChestItemRequest.getItemId())) {
             throw new AppException(ErrorCode.ITEM_NOT_FOUND);
         }
 

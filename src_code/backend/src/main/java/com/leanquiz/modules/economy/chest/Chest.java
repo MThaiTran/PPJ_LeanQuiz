@@ -1,15 +1,15 @@
 package com.leanquiz.modules.economy.chest;
 
-import com.leanquiz.modules.economy.chestitem.ChestItem;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 import com.leanquiz.common.base.entity.AuditableEntity;
 import com.leanquiz.common.constants.StatusConstant;
+import com.leanquiz.modules.economy.chestitem.ChestItem;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-
-import java.util.List;
 
 @Entity
 @Table(name = "chest")
@@ -43,5 +43,4 @@ public class Chest extends AuditableEntity {
 
     @OneToMany(mappedBy = "chest", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<ChestItem> chestItems;
-
 }

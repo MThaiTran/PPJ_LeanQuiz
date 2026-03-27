@@ -1,20 +1,18 @@
 package com.leanquiz.modules.economy.chestitem;
 
-import com.leanquiz.modules.economy.chest.ChestMapper;
-import com.leanquiz.modules.economy.item.ItemMapper;
 import org.mapstruct.*;
 
-import com.leanquiz.common.base.mapper.BaseGenericMapper;
-import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
+import com.leanquiz.modules.economy.chest.ChestMapper;
 import com.leanquiz.modules.economy.chestitem.dtos.CreateChestItemRequest;
+import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
 import com.leanquiz.modules.economy.chestitem.dtos.UpdateChestItemRequest;
+import com.leanquiz.modules.economy.item.ItemMapper;
 
 @Mapper(
         componentModel = MappingConstants.ComponentModel.SPRING,
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
-        uses = {ChestMapper.class, ItemMapper.class}
-)
-public interface ChestItemMapper{
+        uses = {ChestMapper.class, ItemMapper.class})
+public interface ChestItemMapper {
 
     @Mapping(target = "item", ignore = true)
     ChestItem toEntity(CreateChestItemRequest request);

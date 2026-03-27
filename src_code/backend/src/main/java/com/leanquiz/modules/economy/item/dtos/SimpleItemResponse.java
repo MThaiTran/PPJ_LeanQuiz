@@ -1,13 +1,12 @@
 package com.leanquiz.modules.economy.item.dtos;
 
-import com.leanquiz.modules.economy.itemtype.dtos.SimpleItemTypeResponse;
+import java.sql.Timestamp;
+import java.util.UUID;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.sql.Timestamp;
-import java.util.UUID;
 
 @Data
 @AllArgsConstructor

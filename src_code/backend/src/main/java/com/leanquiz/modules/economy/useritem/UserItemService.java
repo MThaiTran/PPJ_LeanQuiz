@@ -2,32 +2,25 @@ package com.leanquiz.modules.economy.useritem;
 
 import java.util.*;
 
-import com.leanquiz.modules.economy.useritem.dtos.DetailUserItemResponse;
 import org.springframework.stereotype.Service;
 
-import com.leanquiz.common.base.service.BaseGenericCrudService;
 import com.leanquiz.common.exception.AppException;
 import com.leanquiz.common.exception.ErrorCode;
 import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultResponse;
+import com.leanquiz.modules.economy.item.Item;
 import com.leanquiz.modules.economy.useritem.dtos.CreateUserItemRequest;
-import com.leanquiz.modules.economy.useritem.dtos.UpdateUserItemRequest;
+import com.leanquiz.modules.economy.useritem.dtos.DetailUserItemResponse;
 import com.leanquiz.modules.economy.useritem.dtos.UseItemRequest;
+import com.leanquiz.modules.mock.user.User;
+
+import lombok.AllArgsConstructor;
 
 @Service
-public class UserItemService
-        extends BaseGenericCrudService<UserItem, UUID, DetailUserItemResponse, CreateUserItemRequest, UpdateUserItemRequest> {
+@AllArgsConstructor
+public class UserItemService {
 
     private final UserItemRepository userItemRepository;
-
-    public UserItemService(UserItemRepository userItemRepository, UserItemMapper mapper) {
-        super(userItemRepository, mapper);
-        this.userItemRepository = userItemRepository;
-    }
-
-    @Override
-    protected ErrorCode getEntityNotFoundErrorCode() {
-        return ErrorCode.USER_ITEM_NOT_FOUND;
-    }
+    private final UserItemMapper mapper;
 
     public DetailUserItemResponse addOneItemToUser(UUID userId, CreateUserItemRequest createUserItemRequest) {
         createUserItemRequest.setUserId(userId);
@@ -43,7 +36,7 @@ public class UserItemService
 
         userItem = userItemRepository.save(userItem);
 
-        return mapper.toResponseDto(userItem);
+        return mapper.toDetailResponseDto(userItem);
     }
 
     public List<DetailUserItemResponse> addMultipleItemsToUser(
@@ -71,18 +64,15 @@ public class UserItemService
                 itemsToSave.add(existingUserItem);
             } else {
                 UserItem userItem = mapper.toEntity(request);
+                userItem.setUser(User.builder().id(request.getUserId()).build());
+                userItem.setItem(Item.builder().id(request.getItemId()).build());
                 itemsToSave.add(userItem);
             }
         });
 
         List<UserItem> savedItems = userItemRepository.saveAll(itemsToSave);
 
-        return savedItems.stream().map(mapper::toResponseDto).toList();
-    }
-
-    public List<DetailUserItemResponse> getAllByUserId(UUID userId) {
-        List<UserItem> userItems = userItemRepository.findByUserId(userId);
-        return userItems.stream().map(mapper::toResponseDto).toList();
+        return savedItems.stream().map(mapper::toDetailResponseDto).toList();
     }
 
     public DetailUserItemResponse updateUserItemQuantity(UUID userId, UseItemRequest useItemRequest) {
@@ -97,11 +87,11 @@ public class UserItemService
         } else if (quantity == 0) {
             userItem.setQuantity(0);
             userItemRepository.delete(userItem);
-            return mapper.toResponseDto(userItem);
+            return mapper.toDetailResponseDto(userItem);
         }
         userItem.setQuantity(quantity);
         userItemRepository.save(userItem);
 
-        return mapper.toResponseDto(userItem);
+        return mapper.toDetailResponseDto(userItem);
     }
 }

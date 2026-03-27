@@ -1,5 +1,12 @@
 package com.leanquiz.modules.economy.economymanager;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+
 import com.leanquiz.modules.economy.chest.ChestService;
 import com.leanquiz.modules.economy.chest.dtos.DetailChestResponse;
 import com.leanquiz.modules.economy.chestitem.ChestItemService;
@@ -9,14 +16,8 @@ import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultRespons
 import com.leanquiz.modules.economy.item.ItemService;
 import com.leanquiz.modules.economy.itemtype.ItemTypeService;
 import com.leanquiz.modules.economy.useritem.UserItemService;
-import org.springframework.stereotype.Service;
 
 import lombok.AllArgsConstructor;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 @Service
 @AllArgsConstructor
@@ -76,7 +77,8 @@ public class EconomyManagerService {
 
                 possibleDropQuantity -= dropQuantity;
                 droppedItems.put(
-                        rolledItem.getItem().getId(), droppedItems.getOrDefault(rolledItem.getItem().getId(), 0) + dropQuantity);
+                        rolledItem.getItem().getId(),
+                        droppedItems.getOrDefault(rolledItem.getItem().getId(), 0) + dropQuantity);
                 // In this approach, item' s min and max drop quantity is only for one drop, not for total drop quantity
                 // of item in chest. We can change this if we want
             }

@@ -1,13 +1,15 @@
 package com.leanquiz.modules.mock.user;
 
-import com.leanquiz.common.base.entity.AuditableEntity;
-import com.leanquiz.modules.economy.useritem.UserItem;
-import jakarta.persistence.*;
-import lombok.*;
-import lombok.experimental.SuperBuilder;
-
 import java.util.List;
 import java.util.UUID;
+
+import jakarta.persistence.*;
+
+import com.leanquiz.common.base.entity.AuditableEntity;
+import com.leanquiz.modules.economy.useritem.UserItem;
+
+import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 @Entity
 @Table(name = "\"user\"") // "user" is a reserved word in Postgres, good call on the quotes
