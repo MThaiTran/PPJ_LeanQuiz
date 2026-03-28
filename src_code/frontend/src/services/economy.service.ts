@@ -1,42 +1,33 @@
 import type {
   ChestResponse,
   PaymentPacketResponse,
+  UserItemResponse,
 } from "../types/economy.types";
 import { apiClient } from "./api";
 import { apiConfig } from "../config/api";
 import { economyMockService } from "./services.mock/economy.mock";
+import { apiHelper } from "../utils/apiHelper";
 
 export const economyService = {
   async getAllPaymentPackets(): Promise<PaymentPacketResponse[]> {
-    console.log("Fetching payment packets...", {
-      useMock: import.meta.env.VITE_USE_MOCK,
-    });
-    if (apiConfig.useMock) {
-      return economyMockService.getAllPaymentPackets();
-    }
-
-    try {
-      return await apiClient.get<PaymentPacketResponse[]>("/payment-packets");
-    } catch (error) {
-      console.error("Error fetching payment packets from API:", error);
-      return economyMockService.getAllPaymentPackets();
-    }
+    return await apiHelper<PaymentPacketResponse[]>(
+      () => economyMockService.getAllPaymentPackets(),
+      () => apiClient.get<PaymentPacketResponse[]>("/payment-packets"),
+    );
   },
 
   async getAllChests(): Promise<ChestResponse[]> {
-    console.log("Fetching chests...", { useMock: apiConfig.useMock });
-    if (apiConfig.useMock) {
-      console.log("Using mock chest data (VITE_USE_MOCK=true)");
-      return economyMockService.getAllChests();
-    }
+    return await apiHelper<ChestResponse[]>(
+      () => economyMockService.getAllChests(),
+      () => apiClient.get<ChestResponse[]>("/chests"),
+    );
+  },
 
-    try {
-      return await apiClient.get<ChestResponse[]>("/chests");
-    } catch (error) {
-      console.error("Error fetching chests from API:", error);
-      console.log("Falling back to mock data...");
-      return economyMockService.getAllChests();
-    }
+  async getUserInventory(): Promise<UserItemResponse[]> {
+    return await apiHelper<UserItemResponse[]>(
+      () => economyMockService.getUserInventory(),
+      () => apiClient.get<UserItemResponse[]>("/users/me/inventory"),
+    );
   },
 
   async openChest(chestId: string): Promise<void> {

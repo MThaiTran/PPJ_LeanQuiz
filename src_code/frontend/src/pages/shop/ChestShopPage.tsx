@@ -4,69 +4,6 @@ import { economyService } from "../../services/economy.service.ts";
 import ChestCardItem from "../../components/common/ChestCardItem.tsx";
 import ChestCardItemDetailPreview from "../../components/common/ChestCardItemDetailPreview.tsx";
 
-interface RewardPreview {
-  item: string;
-  rarity: string;
-  dropRate: string;
-}
-
-const rewardProfiles: Record<string, RewardPreview[]> = {
-  bronze: [
-    { item: "Small Gem Bundle", rarity: "Common", dropRate: "55%" },
-    { item: "XP Scroll", rarity: "Common", dropRate: "25%" },
-    { item: "Lucky Key", rarity: "Rare", dropRate: "15%" },
-    { item: "Lucky Key", rarity: "Rare", dropRate: "15%" },
-    { item: "Lucky Key", rarity: "Rare", dropRate: "15%" },
-    { item: "Arena Ticket", rarity: "Epic", dropRate: "5%" },
-  ],
-  silver: [
-    { item: "Gem Bundle", rarity: "Common", dropRate: "40%" },
-    { item: "Practice Booster", rarity: "Rare", dropRate: "30%" },
-    { item: "Skill Shard", rarity: "Rare", dropRate: "20%" },
-    { item: "Heroic Token", rarity: "Epic", dropRate: "10%" },
-  ],
-  gold: [
-    { item: "Large Gem Bundle", rarity: "Rare", dropRate: "35%" },
-    { item: "Streak Protector", rarity: "Rare", dropRate: "25%" },
-    { item: "Mastery Badge", rarity: "Epic", dropRate: "25%" },
-    { item: "Mythic Fragment", rarity: "Legendary", dropRate: "15%" },
-  ],
-  diamond: [
-    { item: "Premium Gem Bundle", rarity: "Epic", dropRate: "40%" },
-    { item: "Rank Guard", rarity: "Epic", dropRate: "30%" },
-    { item: "Legend Core", rarity: "Legendary", dropRate: "20%" },
-    { item: "Ascension Sigil", rarity: "Mythic", dropRate: "10%" },
-  ],
-  default: [
-    { item: "Gem Bundle", rarity: "Common", dropRate: "50%" },
-    { item: "Learning Booster", rarity: "Rare", dropRate: "30%" },
-    { item: "Challenge Pass", rarity: "Epic", dropRate: "15%" },
-    { item: "Collector Relic", rarity: "Legendary", dropRate: "5%" },
-  ],
-};
-
-function getRewardPreview(chest: ChestResponse): RewardPreview[] {
-  const name = chest.name?.toLowerCase() || "";
-
-  if (name.includes("bronze")) {
-    return rewardProfiles.bronze;
-  }
-
-  if (name.includes("silver")) {
-    return rewardProfiles.silver;
-  }
-
-  if (name.includes("gold")) {
-    return rewardProfiles.gold;
-  }
-
-  if (name.includes("diamond")) {
-    return rewardProfiles.diamond;
-  }
-
-  return rewardProfiles.default;
-}
-
 export default function ChestShopPage() {
   const [chestResponses, setChestResponses] = useState<ChestResponse[]>([]);
   const [loading, setLoading] = useState(true);
@@ -140,7 +77,7 @@ export default function ChestShopPage() {
       {selectedChest && (
         <ChestCardItemDetailPreview
           selectedChest={selectedChest}
-          rewardPool={getRewardPreview(selectedChest)}
+          chestItems={selectedChest.chestItems || []}
           onClose={() => setSelectedChest(null)}
         />
       )}

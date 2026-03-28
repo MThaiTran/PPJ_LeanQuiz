@@ -1,22 +1,24 @@
-import type { ChestResponse } from "../../types/economy.types";
-
-interface RewardPreview {
-  item: string;
-  rarity: string;
-  dropRate: string;
-}
+import type {
+  ChestItemResponse,
+  ChestResponse,
+} from "../../types/economy.types";
 
 interface ChestCardItemDetailPreviewProps {
   selectedChest: ChestResponse | null;
-  rewardPool: RewardPreview[];
+  chestItems: ChestItemResponse[];
   onClose: () => void;
 }
 
 export default function ChestCardItemDetailPreview({
   selectedChest,
-  rewardPool,
+  chestItems,
   onClose,
 }: ChestCardItemDetailPreviewProps) {
+  const getDropRateText = (dropRate: number): string => {
+    const normalizedRate = dropRate > 1 ? dropRate : dropRate * 100;
+    return `${Math.round(normalizedRate)}%`;
+  };
+
   if (!selectedChest) {
     return null;
   }
@@ -76,7 +78,7 @@ export default function ChestCardItemDetailPreview({
                   Item
                 </th>
                 <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                  Rarity
+                  Tier
                 </th>
                 <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Drop rate
@@ -84,16 +86,21 @@ export default function ChestCardItemDetailPreview({
               </tr>
             </thead>
             <tbody className="bg-black/15">
-              {rewardPool.map((reward) => (
-                <tr key={`${reward.item}-${reward.rarity}`}>
+              {chestItems.map((chestItem) => (
+                <tr
+                  key={
+                    chestItem.item?.id ??
+                    `${chestItem.item?.name}-${chestItem.dropRate}`
+                  }
+                >
                   <td className="border-t border-white/10 px-4 py-3 text-sm text-white">
-                    {reward.item}
+                    {chestItem.item?.name || "Unknown Item"}
                   </td>
                   <td className="border-t border-white/10 px-4 py-3 text-sm text-slate-200">
-                    {reward.rarity}
+                    {chestItem.item?.tier ?? "N/A"}
                   </td>
                   <td className="border-t border-white/10 px-4 py-3 text-sm font-semibold text-emerald-300">
-                    {reward.dropRate}
+                    {getDropRateText(chestItem.dropRate)}
                   </td>
                 </tr>
               ))}
