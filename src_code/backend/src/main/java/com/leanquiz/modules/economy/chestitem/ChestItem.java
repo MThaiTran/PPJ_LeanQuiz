@@ -1,30 +1,31 @@
 package com.leanquiz.modules.economy.chestitem;
 
-import jakarta.persistence.*;
+import java.util.UUID;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 import com.leanquiz.common.base.entity.BaseEntity;
-import com.leanquiz.modules.economy.chest.Chest;
-import com.leanquiz.modules.economy.item.Item;
 
-import lombok.*;
-import lombok.experimental.SuperBuilder;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "chest_item")
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@SuperBuilder
-@Getter
-@Setter
+@Builder
 public class ChestItem extends BaseEntity {
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "chest_id")
-    private Chest chest;
+    @Column(name = "chest_id")
+    private UUID chestId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "item_id")
-    private Item item;
+    @Column(name = "item_id")
+    private UUID itemId;
 
     @Column(name = "drop_rate", nullable = false)
     private Double dropRate;

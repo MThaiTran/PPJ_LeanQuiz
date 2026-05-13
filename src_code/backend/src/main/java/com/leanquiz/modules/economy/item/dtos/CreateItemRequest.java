@@ -36,6 +36,5 @@ public class CreateItemRequest {
     @Min(value = 1, message = "ITEM_TIER_INVALID")
     private Integer tier;
 
-    @NotNull(message = "ITEM_ITEM_TYPE_ID_REQUIRED")
     private UUID itemTypeId;
 }

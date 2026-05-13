@@ -1,31 +1,31 @@
 package com.leanquiz.modules.economy.useritem;
 
-import jakarta.persistence.*;
+import java.util.UUID;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 import com.leanquiz.common.base.entity.BaseEntity;
-import com.leanquiz.modules.economy.item.Item;
-import com.leanquiz.modules.mock.user.User;
 
-import lombok.*;
-import lombok.experimental.SuperBuilder;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "user_item")
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
-@SuperBuilder
+@Builder
 public class UserItem extends BaseEntity {
 
-    // This column is waited to be joined with User table
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
-    private User user;
+    @Column(name = "user_id")
+    private UUID userId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "item_id")
-    private Item item;
+    @Column(name = "item_id")
+    private UUID itemId;
 
     @Column(name = "quantity")
     @Builder.Default

@@ -1,25 +1,25 @@
 package com.leanquiz.modules.economy.item;
 
-import java.util.List;
+import java.util.UUID;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 import com.leanquiz.common.base.entity.AuditableEntity;
 import com.leanquiz.common.constants.StatusConstant;
-import com.leanquiz.modules.economy.chestitem.ChestItem;
-import com.leanquiz.modules.economy.itemtype.ItemType;
-import com.leanquiz.modules.economy.useritem.UserItem;
 
-import lombok.*;
-import lombok.experimental.SuperBuilder;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Table(name = "item")
 @Entity
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
-@SuperBuilder
+@Builder
 public class Item extends AuditableEntity {
 
     @Column(name = "name", nullable = false)
@@ -38,9 +38,8 @@ public class Item extends AuditableEntity {
     @Builder.Default
     private int tier = 1;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "item_type_id")
-    private ItemType itemType;
+    @Column(name = "item_type_id")
+    private UUID itemTypeId;
 
     @Column(name = "status")
     @Builder.Default
@@ -49,10 +48,4 @@ public class Item extends AuditableEntity {
     @Column(name = "is_deleted")
     @Builder.Default
     private boolean isDeleted = false;
-
-    @OneToMany(mappedBy = "item", cascade = {CascadeType.MERGE, CascadeType.PERSIST})
-    private List<ChestItem> chestItems;
-
-    @OneToMany(mappedBy = "item", cascade = {CascadeType.MERGE, CascadeType.PERSIST})
-    private List<UserItem> userItems;
 }

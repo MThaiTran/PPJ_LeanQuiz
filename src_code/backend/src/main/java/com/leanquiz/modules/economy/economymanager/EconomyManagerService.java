@@ -1,16 +1,13 @@
 package com.leanquiz.modules.economy.economymanager;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 import org.springframework.stereotype.Service;
 
 import com.leanquiz.modules.economy.chest.ChestService;
-import com.leanquiz.modules.economy.chest.dtos.DetailChestResponse;
+import com.leanquiz.modules.economy.chest.dtos.ChestResponse;
 import com.leanquiz.modules.economy.chestitem.ChestItemService;
-import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
+import com.leanquiz.modules.economy.chestitem.dtos.ChestItemResponse;
 import com.leanquiz.modules.economy.economymanager.dtos.OpenChestRequest;
 import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultResponse;
 import com.leanquiz.modules.economy.item.ItemService;
@@ -33,29 +30,27 @@ public class EconomyManagerService {
         UUID chestId = openChestRequest.getChestId();
         UUID userId = openChestRequest.getUserId();
 
-        DetailChestResponse detailChestResponse = chestService.getAllChestItemsByChestId(chestId);
-
-        OpenedChestResultResponse lootResult = generateDrop(detailChestResponse);
+        List<ChestItemResponse> possibleDrops = chestItemService.getAllChestItemsByChestId(chestId);
+        OpenedChestResultResponse lootResult = generateDrop(chestService.getOne(chestId), possibleDrops);
 
         userItemService.addMultipleItemsToUser(userId, lootResult);
 
         return lootResult;
     }
 
-    private OpenedChestResultResponse generateDrop(DetailChestResponse detailChestResponse) {
-        List<DetailChestItemResponse> detailChestItemResponses = detailChestResponse.getChestItems();
+    private OpenedChestResultResponse generateDrop(ChestResponse chestResponse, List<ChestItemResponse> chestItems) {
         Map<UUID, Integer> droppedItems = new HashMap<>();
-        int totalDropQuantity = detailChestResponse.getTotalDropQuantity();
+        int totalDropQuantity = chestResponse.getTotalDropQuantity();
         int possibleDropQuantity = totalDropQuantity;
         int droppedGems = 0;
         double MIN_THRESHOLD_FOR_GEM_DROP = 0.8;
         double MAX_THRESHOLD_FOR_GEM_DROP = 0.9;
-        int gemPerDrop = (int) ((int) (detailChestResponse.getPrice() / totalDropQuantity)
+        int gemPerDrop = (int) ((int) (chestResponse.getPrice() / totalDropQuantity)
                 * (Math.random() * (MAX_THRESHOLD_FOR_GEM_DROP - MIN_THRESHOLD_FOR_GEM_DROP)
                         + MIN_THRESHOLD_FOR_GEM_DROP));
 
         while (possibleDropQuantity > 0) {
-            DetailChestItemResponse rolledItem = rollForItem(detailChestItemResponses);
+            ChestItemResponse rolledItem = rollForItem(chestItems);
 
             if (rolledItem == null) {
 
@@ -77,8 +72,7 @@ public class EconomyManagerService {
 
                 possibleDropQuantity -= dropQuantity;
                 droppedItems.put(
-                        rolledItem.getItem().getId(),
-                        droppedItems.getOrDefault(rolledItem.getItem().getId(), 0) + dropQuantity);
+                        rolledItem.getItemId(), droppedItems.getOrDefault(rolledItem.getItemId(), 0) + dropQuantity);
                 // In this approach, item' s min and max drop quantity is only for one drop, not for total drop quantity
                 // of item in chest. We can change this if we want
             }
@@ -87,7 +81,7 @@ public class EconomyManagerService {
         return new OpenedChestResultResponse(droppedItems, droppedGems);
     }
 
-    private DetailChestItemResponse rollForItem(List<DetailChestItemResponse> chestItems) {
+    private ChestItemResponse rollForItem(List<ChestItemResponse> chestItems) {
         int index = 0;
         double randomNumber = Math.random();
         double accSumDropRate = 0.0;

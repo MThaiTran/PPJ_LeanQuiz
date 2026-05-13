@@ -18,7 +18,6 @@ public enum ErrorCode {
     ITEM_IMAGE_URL_INVALID(3004, "Item image URL is invalid"),
     ITEM_TIER_INVALID(3005, "Item tier is invalid"),
     ITEM_NOT_FOUND(3007, "Item not found"),
-    ITEM_ITEM_TYPE_ID_REQUIRED(3006, "Item type ID is required"),
 
     CHEST_NAME_INVALID(4000, "Chest name is invalid"),
     CHEST_NAME_REQUIRED(4001, "Chest name is required"),

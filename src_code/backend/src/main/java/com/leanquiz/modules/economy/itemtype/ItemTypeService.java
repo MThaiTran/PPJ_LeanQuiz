@@ -7,13 +7,12 @@ import org.springframework.stereotype.Service;
 import com.leanquiz.common.base.service.BaseGenericCrudService;
 import com.leanquiz.common.exception.ErrorCode;
 import com.leanquiz.modules.economy.itemtype.dtos.CreateItemTypeRequest;
-import com.leanquiz.modules.economy.itemtype.dtos.SimpleItemTypeResponse;
+import com.leanquiz.modules.economy.itemtype.dtos.ItemTypeResponse;
 import com.leanquiz.modules.economy.itemtype.dtos.UpdateItemTypeRequest;
 
 @Service
 public class ItemTypeService
-        extends BaseGenericCrudService<
-                ItemType, UUID, SimpleItemTypeResponse, CreateItemTypeRequest, UpdateItemTypeRequest> {
+        extends BaseGenericCrudService<ItemType, UUID, ItemTypeResponse, CreateItemTypeRequest, UpdateItemTypeRequest> {
 
     public ItemTypeService(ItemTypeRepository repository, ItemTypeMapper mapper) {
         super(repository, mapper);
