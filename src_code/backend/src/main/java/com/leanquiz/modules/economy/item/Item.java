@@ -50,9 +50,13 @@ public class Item extends AuditableEntity {
     @Builder.Default
     private boolean isDeleted = false;
 
-    @OneToMany(mappedBy = "item", cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    @OneToMany(
+            mappedBy = "item",
+            cascade = {CascadeType.MERGE, CascadeType.PERSIST})
     private List<ChestItem> chestItems;
 
-    @OneToMany(mappedBy = "item", cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    @OneToMany(
+            mappedBy = "item",
+            cascade = {CascadeType.MERGE, CascadeType.PERSIST})
     private List<UserItem> userItems;
 }

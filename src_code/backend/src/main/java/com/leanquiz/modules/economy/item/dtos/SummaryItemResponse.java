@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class SimpleItemResponse {
+public class SummaryItemResponse {
     private UUID id;
     private Timestamp createdAt;
     private Timestamp updatedAt;
@@ -21,4 +21,5 @@ public class SimpleItemResponse {
     private int price;
     private String imageUrl;
     private int tier;
+    private String itemTypeName;
 }

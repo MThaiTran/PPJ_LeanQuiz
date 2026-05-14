@@ -1,48 +1,72 @@
 package com.leanquiz.modules.economy.item;
 
-import java.util.List;
 import java.util.UUID;
 
+import jakarta.validation.Valid;
+
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;
-import com.leanquiz.common.base.controller.BaseGenericCrudController;
-import com.leanquiz.modules.economy.item.dtos.CreateItemRequest;
-import com.leanquiz.modules.economy.item.dtos.DetailItemResponse;
-import com.leanquiz.modules.economy.item.dtos.SimpleItemResponse;
-import com.leanquiz.modules.economy.item.dtos.UpdateItemRequest;
+import com.leanquiz.modules.economy.item.dtos.*;
+
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping(path = "/items")
-public class ItemController
-        extends BaseGenericCrudController<Item, UUID, SimpleItemResponse, CreateItemRequest, UpdateItemRequest> {
+@RequiredArgsConstructor
+public class ItemController {
 
-    public ItemController(ItemService service) {
-        super(service);
-    }
+    private final ItemService itemService;
 
-    @GetMapping("/filter-by-item-type/{itemTypeId}")
-    public ResponseEntity<ApiResponse<List<SimpleItemResponse>>> getAllItemByItemTypeId(
-            @PathVariable("itemTypeId") UUID itemTypeId) {
-        ApiResponse<List<SimpleItemResponse>> response = new ApiResponse<>();
-        response.setData(((ItemService) service).getAllItemByItemTypeId(itemTypeId));
+    @GetMapping("/search")
+    public ResponseEntity<ApiResponse<?>> search(ItemFilter itemFilter, @ParameterObject Pageable pageable) {
+        ApiResponse<Page<SummaryItemResponse>> response = new ApiResponse<>();
+        response.setData(itemService.getAll(pageable));
 
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/with-detail")
-    public ResponseEntity<ApiResponse<List<DetailItemResponse>>> getAllItemWithDetail() {
-        ApiResponse<List<DetailItemResponse>> response = new ApiResponse<>();
-        response.setData(((ItemService) service).getAllItemWithDetail());
+    @GetMapping()
+    public ResponseEntity<ApiResponse<?>> getAll(@ParameterObject Pageable pageable) {
+        ApiResponse<Page<SummaryItemResponse>> response = new ApiResponse<>();
+        response.setData(itemService.getAll(pageable));
 
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/{id}/with-detail")
-    public ResponseEntity<ApiResponse<DetailItemResponse>> getItemWithDetailById(@PathVariable("id") UUID id) {
-        ApiResponse<DetailItemResponse> response = new ApiResponse<>();
-        response.setData(((ItemService) service).getItemWithDetailById(id));
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<?>> getOne(@PathVariable("id") UUID id) {
+        ApiResponse<ItemResponse> response = new ApiResponse<>();
+        response.setData(itemService.getOne(id));
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping()
+    public ResponseEntity<ApiResponse<?>> createOne(@RequestBody @Valid CreateItemRequest createItemRequest) {
+        ApiResponse<SummaryItemResponse> response = new ApiResponse<>();
+        response.setData(itemService.createOne(createItemRequest));
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ApiResponse<?>> updateOne(
+            @PathVariable("id") UUID id, @RequestBody @Valid UpdateItemRequest updateItemRequest) {
+        ApiResponse<SummaryItemResponse> response = new ApiResponse<>();
+        response.setData(itemService.updateOne(id, updateItemRequest));
+
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<?>> deleteOne(@PathVariable("id") UUID id) {
+        ApiResponse<Void> response = new ApiResponse<>();
+        itemService.deleteOne(id);
 
         return ResponseEntity.ok(response);
     }

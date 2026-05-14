@@ -8,29 +8,21 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;
-import com.leanquiz.common.base.controller.BaseGenericCrudController;
-import com.leanquiz.modules.economy.chest.dtos.CreateChestRequest;
 import com.leanquiz.modules.economy.chest.dtos.DetailChestResponse;
-import com.leanquiz.modules.economy.chest.dtos.SimpleChestResponse;
-import com.leanquiz.modules.economy.chest.dtos.UpdateChestRequest;
 import com.leanquiz.modules.economy.chestitem.ChestItemService;
 import com.leanquiz.modules.economy.chestitem.dtos.CreateChestItemRequest;
 import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
 import com.leanquiz.modules.economy.chestitem.dtos.UpdateChestItemRequest;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping(path = "/chests")
-public class ChestController
-        extends BaseGenericCrudController<Chest, UUID, SimpleChestResponse, CreateChestRequest, UpdateChestRequest> {
+@RequiredArgsConstructor
+public class ChestController {
 
     private final ChestService chestService;
     private final ChestItemService chestItemService;
-
-    public ChestController(ChestService chestService, ChestItemService chestItemService) {
-        super(chestService);
-        this.chestService = chestService;
-        this.chestItemService = chestItemService;
-    }
 
     @GetMapping("/{chestId}/items")
     public ResponseEntity<ApiResponse<DetailChestResponse>> getAllChestItems(@PathVariable("chestId") UUID chestId) {

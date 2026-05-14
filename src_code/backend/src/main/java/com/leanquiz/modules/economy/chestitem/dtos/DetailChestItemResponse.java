@@ -3,7 +3,7 @@ package com.leanquiz.modules.economy.chestitem.dtos;
 import java.sql.Timestamp;
 import java.util.UUID;
 
-import com.leanquiz.modules.economy.item.dtos.SimpleItemResponse;
+import com.leanquiz.modules.economy.item.dtos.SummaryItemResponse;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -18,7 +18,7 @@ public class DetailChestItemResponse {
     private UUID id;
     private Timestamp createdAt;
     private Timestamp updatedAt;
-    private SimpleItemResponse item;
+    private SummaryItemResponse item;
     private Double dropRate;
     private Integer minDropQuantity;
     private Integer maxDropQuantity;
