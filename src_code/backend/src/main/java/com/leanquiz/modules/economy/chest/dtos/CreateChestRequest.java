@@ -1,6 +1,11 @@
 package com.leanquiz.modules.economy.chest.dtos;
 
+import java.util.List;
+
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+
+import com.leanquiz.modules.economy.chestitem.dtos.HandleChestItemRequest;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -26,4 +31,7 @@ public class CreateChestRequest {
     @NotNull(message = "CHEST_PRICE_REQUIRED")
     @Min(value = 0, message = "CHEST_PRICE_INVALID")
     private Integer price;
+
+    @Valid
+    private List<HandleChestItemRequest> chestItemList;
 }

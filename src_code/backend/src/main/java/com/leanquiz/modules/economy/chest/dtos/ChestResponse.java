@@ -4,7 +4,7 @@ import java.sql.Timestamp;
 import java.util.List;
 import java.util.UUID;
 
-import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
+import com.leanquiz.modules.economy.chestitem.dtos.ChestItemResponse;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class DetailChestResponse {
+public class ChestResponse {
     private UUID id;
     private Timestamp createdAt;
     private Timestamp updatedAt;
@@ -24,5 +24,5 @@ public class DetailChestResponse {
     private int price;
     private int totalDropQuantity;
     private String status;
-    private List<DetailChestItemResponse> chestItems;
+    private List<ChestItemResponse> chestItems;
 }

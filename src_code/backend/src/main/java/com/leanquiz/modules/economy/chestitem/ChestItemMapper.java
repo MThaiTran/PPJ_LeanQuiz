@@ -3,9 +3,8 @@ package com.leanquiz.modules.economy.chestitem;
 import org.mapstruct.*;
 
 import com.leanquiz.modules.economy.chest.ChestMapper;
-import com.leanquiz.modules.economy.chestitem.dtos.CreateChestItemRequest;
-import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
-import com.leanquiz.modules.economy.chestitem.dtos.UpdateChestItemRequest;
+import com.leanquiz.modules.economy.chestitem.dtos.ChestItemResponse;
+import com.leanquiz.modules.economy.chestitem.dtos.HandleChestItemRequest;
 import com.leanquiz.modules.economy.item.ItemMapper;
 
 @Mapper(
@@ -14,11 +13,12 @@ import com.leanquiz.modules.economy.item.ItemMapper;
         uses = {ChestMapper.class, ItemMapper.class})
 public interface ChestItemMapper {
 
+    // Some has been ignored to handle manually in the service layer
     @Mapping(target = "item", ignore = true)
-    ChestItem toEntity(CreateChestItemRequest request);
+    ChestItem toEntity(HandleChestItemRequest request);
 
-    DetailChestItemResponse toDetailResponseDto(ChestItem entity);
+    ChestItemResponse toResponseDto(ChestItem entity);
 
     @Mapping(target = "item", ignore = true)
-    void updateEntityFromDto(UpdateChestItemRequest request, @MappingTarget ChestItem entity);
+    void updateEntityFromDto(HandleChestItemRequest request, @MappingTarget ChestItem entity);
 }

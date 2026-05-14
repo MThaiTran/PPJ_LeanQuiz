@@ -8,9 +8,9 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 
 import com.leanquiz.modules.economy.chest.ChestService;
-import com.leanquiz.modules.economy.chest.dtos.DetailChestResponse;
+import com.leanquiz.modules.economy.chest.dtos.ChestResponse;
 import com.leanquiz.modules.economy.chestitem.ChestItemService;
-import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
+import com.leanquiz.modules.economy.chestitem.dtos.ChestItemResponse;
 import com.leanquiz.modules.economy.economymanager.EconomyManagerService;
 import com.leanquiz.modules.economy.economymanager.dtos.OpenChestRequest;
 import com.leanquiz.modules.economy.economymanager.dtos.OpenedChestResultResponse;
@@ -35,7 +35,7 @@ public class EconomyManagerServiceImpl implements EconomyManagerService {
         UUID chestId = openChestRequest.getChestId();
         UUID userId = openChestRequest.getUserId();
 
-        DetailChestResponse detailChestResponse = chestService.getAllChestItemsByChestId(chestId);
+        ChestResponse detailChestResponse = chestService.getOne(chestId);
 
         OpenedChestResultResponse lootResult = generateDrop(detailChestResponse);
 
@@ -44,8 +44,8 @@ public class EconomyManagerServiceImpl implements EconomyManagerService {
         return lootResult;
     }
 
-    private OpenedChestResultResponse generateDrop(DetailChestResponse detailChestResponse) {
-        List<DetailChestItemResponse> detailChestItemResponses = detailChestResponse.getChestItems();
+    private OpenedChestResultResponse generateDrop(ChestResponse detailChestResponse) {
+        List<ChestItemResponse> detailChestItemResponses = detailChestResponse.getChestItems();
         Map<UUID, Integer> droppedItems = new HashMap<>();
         int totalDropQuantity = detailChestResponse.getTotalDropQuantity();
         int possibleDropQuantity = totalDropQuantity;
@@ -57,7 +57,7 @@ public class EconomyManagerServiceImpl implements EconomyManagerService {
                         + MIN_THRESHOLD_FOR_GEM_DROP));
 
         while (possibleDropQuantity > 0) {
-            DetailChestItemResponse rolledItem = rollForItem(detailChestItemResponses);
+            ChestItemResponse rolledItem = rollForItem(detailChestItemResponses);
 
             if (rolledItem == null) {
 
@@ -87,7 +87,7 @@ public class EconomyManagerServiceImpl implements EconomyManagerService {
         return new OpenedChestResultResponse(droppedItems, droppedGems);
     }
 
-    private DetailChestItemResponse rollForItem(List<DetailChestItemResponse> chestItems) {
+    private ChestItemResponse rollForItem(List<ChestItemResponse> chestItems) {
         int index = 0;
         double randomNumber = Math.random();
         double accSumDropRate = 0.0;

@@ -24,6 +24,8 @@ public interface ItemRepository extends JpaRepository<Item, UUID>, JpaSpecificat
     @Override
     Page<Item> findAll(Pageable pageable);
 
+    Integer countByIdIn(List<UUID> itemIds);
+
     @Query(
             value = "SELECT i FROM Item i LEFT JOIN FETCH i.itemType WHERE "
                     + "(:search IS NULL OR LOWER(i.name) LIKE LOWER(CONCAT('%', :search, '%'))) AND "

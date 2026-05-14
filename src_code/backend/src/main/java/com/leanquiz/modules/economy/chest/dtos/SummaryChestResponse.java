@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class SimpleChestResponse {
+public class SummaryChestResponse {
     private UUID id;
     private Timestamp createdAt;
     private Timestamp updatedAt;

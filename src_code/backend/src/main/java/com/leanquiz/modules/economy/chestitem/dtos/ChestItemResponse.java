@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class DetailChestItemResponse {
+public class ChestItemResponse {
     private UUID id;
     private Timestamp createdAt;
     private Timestamp updatedAt;

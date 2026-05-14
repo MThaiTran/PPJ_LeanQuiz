@@ -1,19 +1,15 @@
 package com.leanquiz.modules.economy.chestitem;
 
+import java.util.List;
 import java.util.UUID;
 
-import com.leanquiz.modules.economy.chestitem.dtos.CreateChestItemRequest;
-import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
-import com.leanquiz.modules.economy.chestitem.dtos.UpdateChestItemRequest;
+import com.leanquiz.modules.economy.chestitem.dtos.HandleChestItemRequest;
 
 public interface ChestItemService {
 
-    DetailChestItemResponse getOneChestItem(UUID chestItemId);
+    List<ChestItem> addMultipleChestItems(UUID chestId, List<HandleChestItemRequest> requestList);
 
-    DetailChestItemResponse addOneItemToChest(UUID chestId, CreateChestItemRequest createChestItemRequest);
+    List<ChestItem> updateMultipleChestItems(UUID chestId, List<HandleChestItemRequest> requestList);
 
-    DetailChestItemResponse updateOneChestItem(
-            UUID chestId, UUID chestItemId, UpdateChestItemRequest updateChestItemRequest);
-
-    void deleteOneItemFromChest(UUID chestId, UUID chestItemId);
+    void deleteMultipleChestItems(UUID chestId, List<HandleChestItemRequest> requestList);
 }

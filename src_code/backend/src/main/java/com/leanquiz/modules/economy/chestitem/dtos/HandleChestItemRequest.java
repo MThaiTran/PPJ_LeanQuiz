@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class CreateChestItemRequest {
+public class HandleChestItemRequest {
 
     @NotNull(message = "CHEST_ITEM_ITEM_ID_REQUIRED")
     private UUID itemId;
