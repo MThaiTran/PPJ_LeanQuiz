@@ -6,7 +6,7 @@ target/
 .ai/*
 
 ### Environment files ###
-src/main/resources/application.yaml
+.env
 
 ### STS ###
 .apt_generated
