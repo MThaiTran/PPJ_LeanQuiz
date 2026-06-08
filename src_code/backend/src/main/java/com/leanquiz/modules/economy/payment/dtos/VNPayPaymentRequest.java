@@ -8,10 +8,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class VNPayPaymentRequest {
-
     private String amount;
     private String vnp_Command;
-    private String vnp_BankCode;
+    private String vnp_BankCode; // Optional
     private String vnp_CurrCode;
     private String orderInfo;
     private String orderType;

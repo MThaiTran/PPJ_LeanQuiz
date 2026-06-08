@@ -29,4 +29,13 @@ public class VNPayController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/ipn")
+    public ResponseEntity<ApiResponse<?>> handleIPN(HttpServletRequest request) {
+        ApiResponse<String> response = new ApiResponse<>();
+        // Here you would parse the request parameters and verify the IPN message
+        // For demonstration, we will just return a success message
+        response.setData("IPN received successfully!");
+        return ResponseEntity.ok(response);
+    }
+
 }

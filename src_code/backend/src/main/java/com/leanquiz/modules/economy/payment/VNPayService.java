@@ -2,6 +2,7 @@ package com.leanquiz.modules.economy.payment;
 
 import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentRequest;
 import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -10,6 +11,8 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.*;
+
+import static java.lang.System.out;
 
 @Service
 @RequiredArgsConstructor
@@ -126,5 +129,104 @@ public class VNPayService {
                 .message("success")
                 .data(paymentUrl)
                 .build();
+    }
+
+    private String hashAllFields(Map<String, String> vnp_Params) throws UnsupportedEncodingException {
+        List<String> fieldNames = new ArrayList(vnp_Params.keySet());
+        Collections.sort(fieldNames);
+        StringBuilder hashData = new StringBuilder();
+        StringBuilder query = new StringBuilder();
+        Iterator itr = fieldNames.iterator();
+        while (itr.hasNext()) {
+            String fieldName = (String) itr.next();
+            String fieldValue = (String) vnp_Params.get(fieldName);
+            if ((fieldValue != null) && (fieldValue.length() > 0)) {
+                //Build hash data
+                hashData.append(fieldName);
+                hashData.append('=');
+                hashData.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
+                //Build query
+                query.append(URLEncoder.encode(fieldName, StandardCharsets.US_ASCII.toString()));
+                query.append('=');
+                query.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
+                if (itr.hasNext()) {
+                    query.append('&');
+                    hashData.append('&');
+                }
+            }
+        }
+        return VNPayConfig.hmacSHA512(vnPayConfig.getVNP_HASH_SECRET(), hashData.toString());
+    }
+
+    public Map<String, String> handleIPN(HttpServletRequest request) {
+
+        try {
+
+        /*  IPN URL: Record payment results from VNPAY
+        Implementation steps:
+        Check checksum
+        Find transactions (vnp_TxnRef) in the database (checkOrderId)
+        Check the payment status of transactions before updating (checkOrderStatus)
+        Check the amount (vnp_Amount) of transactions before updating (checkAmount)
+        Update results to Database
+        Return recorded results to VNPAY
+        */
+
+            // ex:  	PaymnentStatus = 0; pending
+            //              PaymnentStatus = 1; success
+            //              PaymnentStatus = 2; Faile
+
+            //Begin process return from VNPAY
+            Map<String, String> fields = new HashMap<>();
+            for (Enumeration<String> params = request.getParameterNames(); params.hasMoreElements(); ) {
+                String fieldName = URLEncoder.encode(params.nextElement(), StandardCharsets.US_ASCII.toString());
+                String fieldValue = URLEncoder.encode(request.getParameter(fieldName),
+                                                      StandardCharsets.US_ASCII.toString());
+                if ((fieldValue != null) && (fieldValue.length() > 0)) {
+                    fields.put(fieldName, fieldValue);
+                }
+            }
+
+            String vnp_SecureHash = request.getParameter("vnp_SecureHash");
+            fields.remove("vnp_SecureHashType");
+            fields.remove("vnp_SecureHash");
+
+            // 2. Check checksum (Ensure hashAllFields is properly implemented to use your HASH_SECRET)
+            String signValue = hashAllFields(fields);
+
+            if (signValue.equals(vnp_SecureHash)) {
+
+                boolean checkOrderId = true; // TODO: Query DB to check if vnp_TxnRef exists
+                boolean checkAmount = true;  // TODO: Check if vnp_Amount matches the DB order amount
+                boolean checkOrderStatus = true; // TODO: Check if PaymentStatus == 0 (Pending)
+
+                if (checkOrderId) {
+                    if (checkAmount) {
+                        if (checkOrderStatus) {
+                            if ("00".equals(request.getParameter("vnp_ResponseCode"))) {
+                                // TODO: Update PaymentStatus = 1 (Success) in your Database
+                                System.out.println("Payment Success for Order: " + request.getParameter("vnp_TxnRef"));
+                            } else {
+                                // TODO: Update PaymentStatus = 2 (Failed) in your Database
+                                System.out.println("Payment Failed for Order: " + request.getParameter("vnp_TxnRef"));
+                            }
+                            // 🎯 Spring Boot automatically converts this Map to {"RspCode":"00","Message":"Confirm Success"}
+                            return Map.of("RspCode", "00", "Message", "Confirm Success");
+                        } else {
+                            return Map.of("RspCode", "02", "Message", "Order already confirmed");
+                        }
+                    } else {
+                        return Map.of("RspCode", "04", "Message", "Invalid Amount");
+                    }
+                } else {
+                    return Map.of("RspCode", "01", "Message", "Order not Found");
+                }
+            } else {
+                return Map.of("RspCode", "97", "Message", "Invalid Checksum");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Map.of("RspCode", "99", "Message", "Unknown error");
+        }
     }
 }
