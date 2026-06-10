@@ -4,79 +4,93 @@ import java.util.UUID;
 
 import jakarta.validation.Valid;
 
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.leanquiz.common.api.ApiResponse;
-import com.leanquiz.common.base.controller.BaseGenericCrudController;
+import com.leanquiz.modules.economy.chest.dtos.ChestResponse;
 import com.leanquiz.modules.economy.chest.dtos.CreateChestRequest;
-import com.leanquiz.modules.economy.chest.dtos.DetailChestResponse;
-import com.leanquiz.modules.economy.chest.dtos.SimpleChestResponse;
+import com.leanquiz.modules.economy.chest.dtos.SummaryChestResponse;
 import com.leanquiz.modules.economy.chest.dtos.UpdateChestRequest;
 import com.leanquiz.modules.economy.chestitem.ChestItemService;
-import com.leanquiz.modules.economy.chestitem.dtos.CreateChestItemRequest;
-import com.leanquiz.modules.economy.chestitem.dtos.DetailChestItemResponse;
-import com.leanquiz.modules.economy.chestitem.dtos.UpdateChestItemRequest;
+import com.leanquiz.modules.economy.chestitem.dtos.ChestItemResponse;
+import com.leanquiz.modules.economy.chestitem.dtos.HandleMultipleChestItemRequest;
+
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping(path = "/chests")
-public class ChestController
-        extends BaseGenericCrudController<Chest, UUID, SimpleChestResponse, CreateChestRequest, UpdateChestRequest> {
+@RequiredArgsConstructor
+public class ChestController {
 
     private final ChestService chestService;
     private final ChestItemService chestItemService;
 
-    public ChestController(ChestService chestService, ChestItemService chestItemService) {
-        super(chestService);
-        this.chestService = chestService;
-        this.chestItemService = chestItemService;
-    }
-
-    @GetMapping("/{chestId}/items")
-    public ResponseEntity<ApiResponse<DetailChestResponse>> getAllChestItems(@PathVariable("chestId") UUID chestId) {
-        ApiResponse<DetailChestResponse> response = new ApiResponse<>();
-        response.setData(chestService.getAllChestItemsByChestId(chestId));
+    @GetMapping()
+    public ResponseEntity<ApiResponse<?>> getAll(@ParameterObject Pageable pageable) {
+        ApiResponse<Page<SummaryChestResponse>> response = new ApiResponse<>();
+        response.setData(chestService.getAll(pageable));
 
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/{chestId}/items/{chestItemId}")
-    public ResponseEntity<ApiResponse<DetailChestItemResponse>> getOneChestItem(
-            @PathVariable("chestId") UUID chestId, @PathVariable("chestItemId") UUID chestItemId) {
-        ApiResponse<DetailChestItemResponse> response = new ApiResponse<>();
-        response.setData(chestItemService.getOneChestItem(chestItemId));
+    @GetMapping("/{chestId}")
+    public ResponseEntity<ApiResponse<?>> getOne(@PathVariable("chestId") UUID chestId) {
+        ApiResponse<ChestResponse> response = new ApiResponse<>();
+        response.setData(chestService.getOne(chestId));
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping()
+    public ResponseEntity<ApiResponse<?>> createOne(@RequestBody @Valid CreateChestRequest createChestRequest) {
+        ApiResponse<ChestResponse> response = new ApiResponse<>();
+        response.setData(chestService.createOne(createChestRequest));
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PatchMapping("/{chestId}")
+    public ResponseEntity<ApiResponse<?>> updateOne(
+            @PathVariable("chestId") UUID chestId, @RequestBody @Valid UpdateChestRequest updateChestRequest) {
+        ApiResponse<ChestResponse> response = new ApiResponse<>();
+        response.setData(chestService.updateOne(chestId, updateChestRequest));
 
         return ResponseEntity.ok(response);
     }
 
     @PostMapping("/{chestId}/items")
-    public ResponseEntity<ApiResponse<DetailChestItemResponse>> addOneItemToChest(
-            @PathVariable("chestId") UUID chestId, @RequestBody @Valid CreateChestItemRequest createChestItemRequest) {
-        ApiResponse<DetailChestItemResponse> response = new ApiResponse<>();
-
-        response.setData(chestItemService.addOneItemToChest(chestId, createChestItemRequest));
-
-        return ResponseEntity.ok(response);
-    }
-
-    @PatchMapping("/{chestId}/items/{chestItemId}")
-    public ResponseEntity<ApiResponse<DetailChestItemResponse>> updateOneChestItem(
+    public ResponseEntity<ApiResponse<?>> addMultipleChestItems(
             @PathVariable("chestId") UUID chestId,
-            @PathVariable("chestItemId") UUID chestItemId,
-            @RequestBody @Valid UpdateChestItemRequest updateChestItemRequest) {
-        ApiResponse<DetailChestItemResponse> response = new ApiResponse<>();
+            @RequestBody @Valid HandleMultipleChestItemRequest handleMultipleChestItemRequest) {
+        ApiResponse<ChestItemResponse> response = new ApiResponse<>();
 
-        response.setData(chestItemService.updateOneChestItem(chestId, chestItemId, updateChestItemRequest));
+        chestItemService.addMultipleChestItems(chestId, handleMultipleChestItemRequest.getChestItems());
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(response); // For simplicity, we return an empty response.
     }
 
-    @DeleteMapping("/{chestId}/items/{chestItemId}")
-    public ResponseEntity<ApiResponse<Void>> deleteOneItemFromChest(
-            @PathVariable("chestId") UUID chestId, @PathVariable("chestItemId") UUID chestItemId) {
+    @PatchMapping("/{chestId}/items")
+    public ResponseEntity<ApiResponse<?>> updateMultipleChestItems(
+            @PathVariable("chestId") UUID chestId,
+            @RequestBody @Valid HandleMultipleChestItemRequest handleMultipleChestItemRequest) {
+        ApiResponse<ChestItemResponse> response = new ApiResponse<>();
+
+        chestItemService.updateMultipleChestItems(chestId, handleMultipleChestItemRequest.getChestItems());
+
+        return ResponseEntity.ok(response); // For simplicity, we return an empty response.
+    }
+
+    @DeleteMapping("/{chestId}/items")
+    public ResponseEntity<ApiResponse<?>> deleteMultipleChestItems(
+            @PathVariable("chestId") UUID chestId,
+            @RequestBody @Valid HandleMultipleChestItemRequest handleMultipleChestItemRequest) {
         ApiResponse<Void> response = new ApiResponse<>();
 
-        chestItemService.deleteOneItemFromChest(chestId, chestItemId);
+        chestItemService.deleteMultipleChestItems(chestId, handleMultipleChestItemRequest.getChestItems());
 
         return ResponseEntity.ok(response);
     }

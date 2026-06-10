@@ -1,48 +1,18 @@
 package com.leanquiz.common.base.service;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import org.springframework.data.jpa.repository.JpaRepository;
+public interface BaseGenericCrudService<T, ID, ResponseDto, CreateRequestDto, UpdateRequestDto> {
+    //    ErrorCode getEntityNotFoundErrorCode();
 
-import com.leanquiz.common.base.mapper.BaseGenericMapper;
-import com.leanquiz.common.exception.AppException;
-import com.leanquiz.common.exception.ErrorCode;
+    ResponseDto createOne(CreateRequestDto createRequestDto);
 
-import lombok.AllArgsConstructor;
+    ResponseDto getOne(ID id);
 
-@AllArgsConstructor
-public abstract class BaseGenericCrudService<T, ID, SimpleResponseDto, CreateRequestDto, UpdateRequestDto> {
-    protected final JpaRepository<T, ID> repository;
-    protected final BaseGenericMapper<T, CreateRequestDto, UpdateRequestDto, SimpleResponseDto> mapper;
+    Page<ResponseDto> getAll(Pageable pageable);
 
-    protected abstract ErrorCode getEntityNotFoundErrorCode();
+    ResponseDto updateOne(ID id, UpdateRequestDto updateRequestDto);
 
-    public SimpleResponseDto createOne(CreateRequestDto createRequestDto) {
-        T entity = mapper.toEntity(createRequestDto);
-
-        entity = repository.save(entity);
-        return mapper.toResponseDto(entity);
-    }
-
-    public SimpleResponseDto getOne(ID id) {
-        T entity = repository.findById(id).orElseThrow(() -> new AppException(getEntityNotFoundErrorCode()));
-        return mapper.toResponseDto(entity);
-    }
-
-    public List<SimpleResponseDto> getAll() {
-        return repository.findAll().stream().map(mapper::toResponseDto).toList();
-    }
-
-    public SimpleResponseDto updateOne(ID id, UpdateRequestDto updateRequestDto) {
-        T entity = repository.findById(id).orElseThrow(() -> new AppException(getEntityNotFoundErrorCode()));
-
-        mapper.updateEntityFromDto(updateRequestDto, entity);
-
-        entity = repository.save(entity);
-        return mapper.toResponseDto(entity);
-    }
-
-    public void deleteOne(ID id) {
-        repository.deleteById(id);
-    }
+    void deleteOne(ID id);
 }

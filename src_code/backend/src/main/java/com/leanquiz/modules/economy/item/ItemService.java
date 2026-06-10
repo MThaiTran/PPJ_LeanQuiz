@@ -3,70 +3,25 @@ package com.leanquiz.modules.economy.item;
 import java.util.List;
 import java.util.UUID;
 
-import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import com.leanquiz.common.base.service.BaseGenericCrudService;
-import com.leanquiz.common.exception.AppException;
-import com.leanquiz.common.exception.ErrorCode;
 import com.leanquiz.modules.economy.item.dtos.CreateItemRequest;
-import com.leanquiz.modules.economy.item.dtos.DetailItemResponse;
-import com.leanquiz.modules.economy.item.dtos.SimpleItemResponse;
+import com.leanquiz.modules.economy.item.dtos.ItemResponse;
+import com.leanquiz.modules.economy.item.dtos.SummaryItemResponse;
 import com.leanquiz.modules.economy.item.dtos.UpdateItemRequest;
-import com.leanquiz.modules.economy.itemtype.ItemType;
-import com.leanquiz.modules.economy.itemtype.ItemTypeRepository;
 
-@Service
-public class ItemService
-        extends BaseGenericCrudService<Item, UUID, SimpleItemResponse, CreateItemRequest, UpdateItemRequest> {
+public interface ItemService {
 
-    private final ItemRepository itemRepository;
-    private final ItemTypeRepository itemTypeRepository;
+    Page<SummaryItemResponse> getAll(Pageable pageable);
 
-    public ItemService(ItemRepository itemRepository, ItemMapper mapper, ItemTypeRepository itemTypeRepository) {
-        super(itemRepository, mapper);
+    ItemResponse getOne(UUID id);
 
-        this.itemRepository = itemRepository;
-        this.itemTypeRepository = itemTypeRepository;
-    }
+    SummaryItemResponse createOne(CreateItemRequest createItemRequest);
 
-    @Override
-    protected ErrorCode getEntityNotFoundErrorCode() {
-        return ErrorCode.ITEM_NOT_FOUND;
-    }
+    SummaryItemResponse updateOne(UUID id, UpdateItemRequest updateRequestDto);
 
-    public List<SimpleItemResponse> getAllItemByItemTypeId(UUID itemTypeId) {
-        return itemRepository.findByItemTypeId(itemTypeId).stream()
-                .map(mapper::toResponseDto)
-                .toList();
-    }
+    void deleteOne(UUID id);
 
-    public List<DetailItemResponse> getAllItemWithDetail() {
-        return itemRepository.findAllWithDetail().stream()
-                .map(((ItemMapper) mapper)::toDetailResponse)
-                .toList();
-    }
-
-    public DetailItemResponse getItemWithDetailById(UUID id) {
-        Item item =
-                itemRepository.findByIdWithDetail(id).orElseThrow(() -> new AppException(getEntityNotFoundErrorCode()));
-
-        return ((ItemMapper) mapper).toDetailResponse(item);
-    }
-
-    @Override
-    public SimpleItemResponse updateOne(UUID id, UpdateItemRequest updateRequestDto) {
-        Item item = itemRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.ITEM_NOT_FOUND));
-
-        if (updateRequestDto.getItemTypeId() != null) {
-            if (!itemTypeRepository.existsById(updateRequestDto.getItemTypeId())) {
-                throw new AppException(ErrorCode.ITEM_TYPE_NOT_FOUND);
-            }
-
-            item.setItemType(
-                    ItemType.builder().id(updateRequestDto.getItemTypeId()).build());
-        }
-
-        mapper.updateEntityFromDto(updateRequestDto, item);
-        return mapper.toResponseDto(itemRepository.save(item));
-    }
+    List<SummaryItemResponse> getAllItemByItemTypeId(UUID itemTypeId);
 }

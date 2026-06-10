@@ -2,6 +2,7 @@ package com.leanquiz.modules.economy.chestitem;
 
 import jakarta.persistence.*;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.leanquiz.common.base.entity.BaseEntity;
 import com.leanquiz.modules.economy.chest.Chest;
 import com.leanquiz.modules.economy.item.Item;
@@ -18,6 +19,7 @@ import lombok.experimental.SuperBuilder;
 @Setter
 public class ChestItem extends BaseEntity {
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "chest_id")
     private Chest chest;

@@ -2,35 +2,23 @@ package com.leanquiz.modules.economy.chest;
 
 import java.util.UUID;
 
-import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import com.leanquiz.common.base.service.BaseGenericCrudService;
-import com.leanquiz.common.exception.AppException;
-import com.leanquiz.common.exception.ErrorCode;
+import com.leanquiz.modules.economy.chest.dtos.ChestResponse;
 import com.leanquiz.modules.economy.chest.dtos.CreateChestRequest;
-import com.leanquiz.modules.economy.chest.dtos.DetailChestResponse;
-import com.leanquiz.modules.economy.chest.dtos.SimpleChestResponse;
+import com.leanquiz.modules.economy.chest.dtos.SummaryChestResponse;
 import com.leanquiz.modules.economy.chest.dtos.UpdateChestRequest;
 
-@Service
-public class ChestService
-        extends BaseGenericCrudService<Chest, UUID, SimpleChestResponse, CreateChestRequest, UpdateChestRequest> {
-    private final ChestRepository chestRepository;
+public interface ChestService {
 
-    public ChestService(ChestRepository chestRepository, ChestMapper mapper) {
-        super(chestRepository, mapper);
-        this.chestRepository = chestRepository;
-    }
+    Page<SummaryChestResponse> getAll(Pageable pageable);
 
-    @Override
-    protected ErrorCode getEntityNotFoundErrorCode() {
-        return ErrorCode.CHEST_NOT_FOUND;
-    }
+    ChestResponse getOne(UUID id);
 
-    public DetailChestResponse getAllChestItemsByChestId(UUID chestId) {
-        Chest chest = chestRepository
-                .getAllChestItemsByChestId(chestId)
-                .orElseThrow(() -> new AppException(ErrorCode.CHEST_NOT_FOUND));
-        return ((ChestMapper) mapper).toDetailResponseDto(chest);
-    }
+    ChestResponse createOne(CreateChestRequest request);
+
+    ChestResponse updateOne(UUID chestId, UpdateChestRequest request);
+
+    void deleteOne(UUID id);
 }

@@ -8,6 +8,7 @@ public enum ErrorCode {
     UNCATEGORIZED(1001, "Uncategorized exception"),
     WRONG_ERROR_CODE_KEY(1002, "Wrong error code key"),
     VALIDATION_ERROR_CODE_KEY_NOT_FOUND(1003, "Validation error code key not found"),
+    INVALID_FLAG(1004, "Invalid flag"),
 
     // User Errors: 2000-2999
     // Economy/ Item Errors: 3000-3999

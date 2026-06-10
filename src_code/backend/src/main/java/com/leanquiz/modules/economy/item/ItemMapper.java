@@ -4,8 +4,8 @@ import org.mapstruct.*;
 
 import com.leanquiz.common.base.mapper.BaseGenericMapper;
 import com.leanquiz.modules.economy.item.dtos.CreateItemRequest;
-import com.leanquiz.modules.economy.item.dtos.DetailItemResponse;
-import com.leanquiz.modules.economy.item.dtos.SimpleItemResponse;
+import com.leanquiz.modules.economy.item.dtos.ItemResponse;
+import com.leanquiz.modules.economy.item.dtos.SummaryItemResponse;
 import com.leanquiz.modules.economy.item.dtos.UpdateItemRequest;
 import com.leanquiz.modules.economy.itemtype.ItemTypeMapper;
 
@@ -13,13 +13,16 @@ import com.leanquiz.modules.economy.itemtype.ItemTypeMapper;
         componentModel = MappingConstants.ComponentModel.SPRING,
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
         uses = ItemTypeMapper.class)
-public interface ItemMapper extends BaseGenericMapper<Item, CreateItemRequest, UpdateItemRequest, SimpleItemResponse> {
+public interface ItemMapper extends BaseGenericMapper<Item, CreateItemRequest, UpdateItemRequest, ItemResponse> {
 
     @Override
     @Mapping(target = "itemType.id", source = "itemTypeId")
     Item toEntity(CreateItemRequest createItemRequest);
 
-    DetailItemResponse toDetailResponse(Item entity);
+    //    ItemResponse toDetailResponse(Item entity);
+
+    @Mapping(target = "itemTypeName", source = "itemType.name")
+    SummaryItemResponse toSummaryResponse(Item entity);
 
     @Override
     @Mapping(target = "itemType", ignore = true)

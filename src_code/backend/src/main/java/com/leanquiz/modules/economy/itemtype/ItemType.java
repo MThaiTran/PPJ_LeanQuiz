@@ -4,6 +4,7 @@ import java.util.List;
 
 import jakarta.persistence.*;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.leanquiz.common.base.entity.AuditableEntity;
 import com.leanquiz.modules.economy.item.Item;
 
@@ -26,6 +27,10 @@ public class ItemType extends AuditableEntity {
     @Builder.Default
     private boolean isDeleted = false;
 
-    @OneToMany(mappedBy = "itemType", cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY)
+    @JsonIgnore
+    @OneToMany(
+            mappedBy = "itemType",
+            cascade = {CascadeType.MERGE, CascadeType.PERSIST},
+            fetch = FetchType.LAZY)
     private List<Item> items;
 }
