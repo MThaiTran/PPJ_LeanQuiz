@@ -1,31 +1,33 @@
 package com.leanquiz.modules.economy.payment;
 
-import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentRequest;
-import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentResponse;
-import jakarta.servlet.http.HttpServletRequest;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-import static java.lang.System.out;
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.springframework.stereotype.Service;
+
+import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentRequest;
+import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentResponse;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 public class VNPayService {
-    
+
     private final VNPayConfig vnPayConfig;
-    
-    public VNPayPaymentResponse getPaymentLink(VNPayPaymentRequest request, String ipAddress) throws UnsupportedEncodingException {
+
+    public VNPayPaymentResponse getPaymentLink(VNPayPaymentRequest request, String ipAddress)
+            throws UnsupportedEncodingException {
         String vnp_Version = vnPayConfig.getVNP_VERSION();
         String vnp_Command = vnPayConfig.getVNP_COMMAND();
         String vnp_OrderInfo = request.getOrderInfo();
         String orderType = request.getOrderType();
-        String vnp_TxnRef = (int)(Math.random() * 1000) + "";
+        String vnp_TxnRef = (int) (Math.random() * 1000) + "";
         String vnp_IpAddr = ipAddress;
         String vnp_TmnCode = vnPayConfig.getVNP_TMN_CODE();
 
@@ -63,39 +65,38 @@ public class VNPayService {
         cld.add(Calendar.MINUTE, vnPayConfig.getVNP_EXPIRE_TIME());
         String vnp_ExpireDate = formatter.format(cld.getTime());
 
-        //Add Params of 2.1.0 Version
+        // Add Params of 2.1.0 Version
         vnp_Params.put("vnp_ExpireDate", vnp_ExpireDate);
 
-//        //Billing
-//        vnp_Params.put("vnp_Bill_Mobile", req.getParameter("txt_billing_mobile"));
-//        vnp_Params.put("vnp_Bill_Email", req.getParameter("txt_billing_email"));
-//        String fullName = (req.getParameter("txt_billing_fullname")).trim();
-//        if (fullName != null && !fullName.isEmpty()) {
-//            int idx = fullName.indexOf(' ');
-//            String firstName = fullName.substring(0, idx);
-//            String lastName = fullName.substring(fullName.lastIndexOf(' ') + 1);
-//            vnp_Params.put("vnp_Bill_FirstName", firstName);
-//            vnp_Params.put("vnp_Bill_LastName", lastName);
-//
-//        }
-//        vnp_Params.put("vnp_Bill_Address", req.getParameter("txt_inv_addr1"));
-//        vnp_Params.put("vnp_Bill_City", req.getParameter("txt_bill_city"));
-//        vnp_Params.put("vnp_Bill_Country", req.getParameter("txt_bill_country"));
-//        if (req.getParameter("txt_bill_state") != null && !req.getParameter("txt_bill_state").isEmpty()) {
-//            vnp_Params.put("vnp_Bill_State", req.getParameter("txt_bill_state"));
-//        }
-//
-//        // Invoice
-//        vnp_Params.put("vnp_Inv_Phone", req.getParameter("txt_inv_mobile"));
-//        vnp_Params.put("vnp_Inv_Email", req.getParameter("txt_inv_email"));
-//        vnp_Params.put("vnp_Inv_Customer", req.getParameter("txt_inv_customer"));
-//        vnp_Params.put("vnp_Inv_Address", req.getParameter("txt_inv_addr1"));
-//        vnp_Params.put("vnp_Inv_Company", req.getParameter("txt_inv_company"));
-//        vnp_Params.put("vnp_Inv_Taxcode", req.getParameter("txt_inv_taxcode"));
-//        vnp_Params.put("vnp_Inv_Type", req.getParameter("cbo_inv_type"));
+        //        //Billing
+        //        vnp_Params.put("vnp_Bill_Mobile", req.getParameter("txt_billing_mobile"));
+        //        vnp_Params.put("vnp_Bill_Email", req.getParameter("txt_billing_email"));
+        //        String fullName = (req.getParameter("txt_billing_fullname")).trim();
+        //        if (fullName != null && !fullName.isEmpty()) {
+        //            int idx = fullName.indexOf(' ');
+        //            String firstName = fullName.substring(0, idx);
+        //            String lastName = fullName.substring(fullName.lastIndexOf(' ') + 1);
+        //            vnp_Params.put("vnp_Bill_FirstName", firstName);
+        //            vnp_Params.put("vnp_Bill_LastName", lastName);
+        //
+        //        }
+        //        vnp_Params.put("vnp_Bill_Address", req.getParameter("txt_inv_addr1"));
+        //        vnp_Params.put("vnp_Bill_City", req.getParameter("txt_bill_city"));
+        //        vnp_Params.put("vnp_Bill_Country", req.getParameter("txt_bill_country"));
+        //        if (req.getParameter("txt_bill_state") != null && !req.getParameter("txt_bill_state").isEmpty()) {
+        //            vnp_Params.put("vnp_Bill_State", req.getParameter("txt_bill_state"));
+        //        }
+        //
+        //        // Invoice
+        //        vnp_Params.put("vnp_Inv_Phone", req.getParameter("txt_inv_mobile"));
+        //        vnp_Params.put("vnp_Inv_Email", req.getParameter("txt_inv_email"));
+        //        vnp_Params.put("vnp_Inv_Customer", req.getParameter("txt_inv_customer"));
+        //        vnp_Params.put("vnp_Inv_Address", req.getParameter("txt_inv_addr1"));
+        //        vnp_Params.put("vnp_Inv_Company", req.getParameter("txt_inv_company"));
+        //        vnp_Params.put("vnp_Inv_Taxcode", req.getParameter("txt_inv_taxcode"));
+        //        vnp_Params.put("vnp_Inv_Type", req.getParameter("cbo_inv_type"));
 
-
-        //Build data to hash and querystring
+        // Build data to hash and querystring
         List<String> fieldNames = new ArrayList(vnp_Params.keySet());
         Collections.sort(fieldNames);
         StringBuilder hashData = new StringBuilder();
@@ -105,11 +106,11 @@ public class VNPayService {
             String fieldName = (String) itr.next();
             String fieldValue = (String) vnp_Params.get(fieldName);
             if ((fieldValue != null) && (fieldValue.length() > 0)) {
-                //Build hash data
+                // Build hash data
                 hashData.append(fieldName);
                 hashData.append('=');
                 hashData.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
-                //Build query
+                // Build query
                 query.append(URLEncoder.encode(fieldName, StandardCharsets.US_ASCII.toString()));
                 query.append('=');
                 query.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
@@ -141,11 +142,11 @@ public class VNPayService {
             String fieldName = (String) itr.next();
             String fieldValue = (String) vnp_Params.get(fieldName);
             if ((fieldValue != null) && (fieldValue.length() > 0)) {
-                //Build hash data
+                // Build hash data
                 hashData.append(fieldName);
                 hashData.append('=');
                 hashData.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
-                //Build query
+                // Build query
                 query.append(URLEncoder.encode(fieldName, StandardCharsets.US_ASCII.toString()));
                 query.append('=');
                 query.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
@@ -162,26 +163,26 @@ public class VNPayService {
 
         try {
 
-        /*  IPN URL: Record payment results from VNPAY
-        Implementation steps:
-        Check checksum
-        Find transactions (vnp_TxnRef) in the database (checkOrderId)
-        Check the payment status of transactions before updating (checkOrderStatus)
-        Check the amount (vnp_Amount) of transactions before updating (checkAmount)
-        Update results to Database
-        Return recorded results to VNPAY
-        */
+            /*  IPN URL: Record payment results from VNPAY
+            Implementation steps:
+            Check checksum
+            Find transactions (vnp_TxnRef) in the database (checkOrderId)
+            Check the payment status of transactions before updating (checkOrderStatus)
+            Check the amount (vnp_Amount) of transactions before updating (checkAmount)
+            Update results to Database
+            Return recorded results to VNPAY
+            */
 
             // ex:  	PaymnentStatus = 0; pending
             //              PaymnentStatus = 1; success
             //              PaymnentStatus = 2; Faile
 
-            //Begin process return from VNPAY
+            // Begin process return from VNPAY
             Map<String, String> fields = new HashMap<>();
             for (Enumeration<String> params = request.getParameterNames(); params.hasMoreElements(); ) {
                 String fieldName = URLEncoder.encode(params.nextElement(), StandardCharsets.US_ASCII.toString());
-                String fieldValue = URLEncoder.encode(request.getParameter(fieldName),
-                                                      StandardCharsets.US_ASCII.toString());
+                String fieldValue =
+                        URLEncoder.encode(request.getParameter(fieldName), StandardCharsets.US_ASCII.toString());
                 if ((fieldValue != null) && (fieldValue.length() > 0)) {
                     fields.put(fieldName, fieldValue);
                 }
@@ -197,7 +198,7 @@ public class VNPayService {
             if (signValue.equals(vnp_SecureHash)) {
 
                 boolean checkOrderId = true; // TODO: Query DB to check if vnp_TxnRef exists
-                boolean checkAmount = true;  // TODO: Check if vnp_Amount matches the DB order amount
+                boolean checkAmount = true; // TODO: Check if vnp_Amount matches the DB order amount
                 boolean checkOrderStatus = true; // TODO: Check if PaymentStatus == 0 (Pending)
 
                 if (checkOrderId) {
@@ -210,7 +211,8 @@ public class VNPayService {
                                 // TODO: Update PaymentStatus = 2 (Failed) in your Database
                                 System.out.println("Payment Failed for Order: " + request.getParameter("vnp_TxnRef"));
                             }
-                            // 🎯 Spring Boot automatically converts this Map to {"RspCode":"00","Message":"Confirm Success"}
+                            // 🎯 Spring Boot automatically converts this Map to {"RspCode":"00","Message":"Confirm
+                            // Success"}
                             return Map.of("RspCode", "00", "Message", "Confirm Success");
                         } else {
                             return Map.of("RspCode", "02", "Message", "Order already confirmed");

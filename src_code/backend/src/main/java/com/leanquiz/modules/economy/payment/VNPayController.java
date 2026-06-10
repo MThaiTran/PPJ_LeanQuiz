@@ -1,15 +1,18 @@
 package com.leanquiz.modules.economy.payment;
 
-import com.leanquiz.common.api.ApiResponse;
-import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentRequest;
-import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentResponse;
+import java.io.UnsupportedEncodingException;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.io.UnsupportedEncodingException;
+import com.leanquiz.common.api.ApiResponse;
+import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentRequest;
+import com.leanquiz.modules.economy.payment.dtos.VNPayPaymentResponse;
+
+import lombok.RequiredArgsConstructor;
 
 @RequestMapping("/payment")
 @RestController
@@ -20,11 +23,10 @@ public class VNPayController {
 
     @PostMapping("/get-payment-url")
     public ResponseEntity<ApiResponse<?>> getPaymentUrl(
-            @RequestBody @Valid VNPayPaymentRequest request,
-            HttpServletRequest httpServletRequest
-            ) throws UnsupportedEncodingException {
+            @RequestBody @Valid VNPayPaymentRequest request, HttpServletRequest httpServletRequest)
+            throws UnsupportedEncodingException {
         ApiResponse<VNPayPaymentResponse> response = new ApiResponse<>();
-//        vnPayService.getConfigs();
+        //        vnPayService.getConfigs();
         response.setData(vnPayService.getPaymentLink(request, httpServletRequest.getRemoteAddr()));
         return ResponseEntity.ok(response);
     }
@@ -37,5 +39,4 @@ public class VNPayController {
         response.setData("IPN received successfully!");
         return ResponseEntity.ok(response);
     }
-
 }

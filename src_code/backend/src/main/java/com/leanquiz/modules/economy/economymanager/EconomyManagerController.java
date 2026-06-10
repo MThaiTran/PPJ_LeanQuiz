@@ -18,8 +18,7 @@ public class EconomyManagerController {
     private final EconomyManagerService economyManagerService;
 
     @PostMapping("/open-chest")
-    public ResponseEntity<ApiResponse<?>> openChest(
-            @RequestBody @Valid OpenChestRequest openChestRequest) {
+    public ResponseEntity<ApiResponse<?>> openChest(@RequestBody @Valid OpenChestRequest openChestRequest) {
         ApiResponse<OpenedChestResultResponse> response = new ApiResponse<>();
 
         response.setData(economyManagerService.openOneChest(openChestRequest));
@@ -32,5 +31,4 @@ public class EconomyManagerController {
         response.setData("Payment test successful!");
         return ResponseEntity.ok(response);
     }
-
 }

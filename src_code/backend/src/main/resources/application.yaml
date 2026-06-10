@@ -3,9 +3,8 @@ spring:
     url: jdbc:postgresql://localhost:5432/LeanQuiz
     username: postgres
     password: 123456
-  data:
-    mongodb:
-      uri: mongodb://localhost:27017/LeanQuiz
+  mongodb:
+    uri: mongodb://localhost:27017/LeanQuiz
   jpa:
     hibernate:
       ddl-auto: update
