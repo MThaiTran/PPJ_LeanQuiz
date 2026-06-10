@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/LeanQuiz
+    username: postgres
+    password: 123456
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/LeanQuiz
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+springdoc:
+  api-docs:
+    path: /api-docs
+
+vnpay:
+  PAY_URL: "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html"
+  TMN_CODE: ${VNPAY_TMN_CODE}
+  VERSION: "2.1.0"
+  COMMAND: "pay"
+  HASH_SECRET: ${VNPAY_HASH_SECRET}
+  CURRCODE: "VND"
+  LOCALE_VN: "vn"
+  LOCALE_EN: "en"

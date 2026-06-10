@@ -4,9 +4,6 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### Environment files ###
-src/main/resources/application.yaml
-
 ### STS ###
 .apt_generated
 .classpath
