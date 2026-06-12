@@ -15,5 +15,6 @@ public class QuestionResponse {
     private String id;
     private String content;
     private String questionType;
+    private int level;
     private List<AnswerResponse> answers;
 }

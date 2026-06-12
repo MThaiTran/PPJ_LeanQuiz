@@ -30,6 +30,9 @@ public class Question {
     @JsonProperty("questionType")
     private String questionType;
 
+    @Field("level")
+    private int level;
+
     @Field("answers")
     private List<Answer> answers;
 }

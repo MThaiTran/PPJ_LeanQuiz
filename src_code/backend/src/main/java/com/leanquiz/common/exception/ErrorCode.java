@@ -67,8 +67,16 @@ public enum ErrorCode {
     LMS_QUESTION_TYPE_REQUIRED(4001, "Question type is required"),
     LMS_QUESTION_ANSWERS_REQUIRED(4002, "Question answers are required"),
     LMS_QUESTION_ANSWER_CONTENT_REQUIRED(4003, "Answer content is required"),
-    LMS_QUESTION_NOT_FOUND(4004, "Question not found");
+    LMS_QUESTION_NOT_FOUND(4004, "Question not found"),
+    LMS_QUESTION_LEVEL_MINIMUM(4005, "Question level must be at least 0"),
 
+    LMS_COURSE_NOT_FOUND(4104, "Course not found"),
+    LMS_CHAPTER_NOT_FOUND(4204, "Chapter not found"),
+    LMS_LESSON_NOT_FOUND(4304, "Lesson not found"),
+    LMS_SUBJECT_NOT_FOUND(4404, "Subject not found"),
+    ;
+
+    ;
     private int code;
     private String message;
 
